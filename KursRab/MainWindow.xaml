@@ -1,0 +1,18 @@
+﻿<Window x:Class="KursRab.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:KursRab"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Frame Grid.Row="0" Grid.Column="1" x:Name="MainFrame" Source="Pages/StartPage.xaml" NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated"/>
+        <Button x:Name="StyleChange" Width="35" Height="35" Content="🖌" Click="StyleChange_Click" HorizontalAlignment="Left" Margin="5"/>
+        <Button x:Name="StyleChange1" Width="35" Height="35" Content="🖌" Click="StyleChange1_Click" Visibility="Hidden" HorizontalAlignment="Left" Margin="5"/>
+    </Grid>
+</Window>
