@@ -11,8 +11,9 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <Frame Grid.Row="0" Grid.Column="1" x:Name="MainFrame" Source="Pages/StartPage.xaml" NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated"/>
+        <Frame Grid.Row="1" Grid.Column="1" x:Name="MainFrame" Source="Pages/StartPage.xaml" NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated"/>
         <Button x:Name="StyleChange" Width="35" Height="35" Content="🖌" Click="StyleChange_Click" HorizontalAlignment="Left" Margin="5"/>
         <Button x:Name="StyleChange1" Width="35" Height="35" Content="🖌" Click="StyleChange1_Click" Visibility="Hidden" HorizontalAlignment="Left" Margin="5"/>
+        <TextBlock x:Name="name"  Text="🏠Домик для глины" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="30" FontFamily="Monotype Corsiva" />
     </Grid>
 </Window>

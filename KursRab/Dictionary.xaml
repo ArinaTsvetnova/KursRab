@@ -3,6 +3,9 @@
     <Style TargetType="Grid">
         <Setter Property="Background" Value="#FEFAF6"/>
     </Style>
+    <Style TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#102C57"/>
+    </Style>
     <Style TargetType="Button">
         <Setter Property="Foreground" Value="#102C57"/>
         <Setter Property="Background" Value="#DAC0A3"/>
