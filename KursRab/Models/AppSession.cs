@@ -8,5 +8,6 @@ namespace KursRab.Models
 {
     internal class AppSession
     {
+            public static User CurrentUser { get; set; }
     }
 }

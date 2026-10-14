@@ -9,6 +9,26 @@
       Title="LoginPage">
 
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="1" Margin="5">
+            <TextBlock Text="Логин" Margin="5"/>
+            <TextBox x:Name="TextLogin" Height="40" Padding="8,0" FontSize="14"/>
+        </StackPanel>
+        <StackPanel Grid.Row="2" Margin="5">
+            <TextBlock Text="Пароль" Margin="5"/>
+            <PasswordBox x:Name="TextPassword" Height="40" Padding="8,0" FontSize="14"/>
+        </StackPanel>
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+            <Button x:Name ="Enter" Content="Войти" Width="120" Height="40" Margin="5" Click="Enter_Click"/>
+            <Button x:Name ="Back" Content="Отмена" Width="120" Height="40" Margin="5" Click="Back_Click"/>
+        </StackPanel>
+        <Button x:Name ="Exit" Content="На главную" Width="120" Height="40" Margin="5" HorizontalAlignment="Right" Grid.Row="5" Click="Exit_Click"/>
     </Grid>
 </Page>

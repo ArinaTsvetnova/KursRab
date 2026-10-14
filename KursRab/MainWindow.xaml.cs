@@ -1,6 +1,9 @@
-﻿using System;
+﻿using KursRab.Models;
+using KursRab.Pages;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Principal;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -22,7 +25,21 @@ namespace KursRab
     {
         public MainWindow()
         {
-            InitializeComponent();    
+            InitializeComponent();
+            if (AppSession.CurrentUser != null)
+            {
+                if (AppSession.CurrentUser.IDRole == 3)
+                {
+                    Acc.Visibility = Visibility.Visible;
+                    AccEnter.Visibility = Visibility.Hidden;
+                    Reg.Visibility = Visibility.Hidden;
+                }
+            }
+            else{
+                Acc.Visibility = Visibility.Hidden;
+                AccEnter.Visibility = Visibility.Visible;
+                Reg.Visibility = Visibility.Visible;
+            }
         }
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
@@ -51,6 +68,21 @@ namespace KursRab
                 StyleChange.Visibility = Visibility.Visible;
             }
 
+        }
+
+        private void AccEnter_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new LoginPage());
+        }
+
+        private void Acc_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new AccPage());
+        }
+
+        private void Reg_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new RegPage());
         }
     }
 }

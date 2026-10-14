@@ -9,6 +9,6 @@
       Title="StartPage">
 
     <Grid>
-        <TextBlock Text="rtrtrtr" Foreground="#D1BB9E"/>
+        <TextBlock Text="rtrtrtr"/>
     </Grid>
 </Page>
