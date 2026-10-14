@@ -20,6 +20,7 @@ namespace KursRab
         public int IDWorkDay { get; set; }
         public string Description { get; set; }
         public bool Status { get; set; }
+        public int PepQuantity { get; set; }
     
         public virtual User User { get; set; }
         public virtual User User1 { get; set; }

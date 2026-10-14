@@ -8,6 +8,6 @@ namespace KursRab
 {
     internal class Core
     {
-        public static ZwetKursEntities Context = new ZwetKursEntities();
+        public static PotteryStudioEntities Context = new PotteryStudioEntities();
     }
 }
