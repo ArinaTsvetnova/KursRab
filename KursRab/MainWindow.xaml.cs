@@ -26,20 +26,6 @@ namespace KursRab
         public MainWindow()
         {
             InitializeComponent();
-            if (AppSession.CurrentUser != null)
-            {
-                if (AppSession.CurrentUser.IDRole == 3)
-                {
-                    Acc.Visibility = Visibility.Visible;
-                    AccEnter.Visibility = Visibility.Hidden;
-                    Reg.Visibility = Visibility.Hidden;
-                }
-            }
-            else{
-                Acc.Visibility = Visibility.Hidden;
-                AccEnter.Visibility = Visibility.Visible;
-                Reg.Visibility = Visibility.Visible;
-            }
         }
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
@@ -70,19 +56,33 @@ namespace KursRab
 
         }
 
-        private void AccEnter_Click(object sender, RoutedEventArgs e)
-        {
-            MainFrame.Navigate(new LoginPage());
-        }
-
         private void Acc_Click(object sender, RoutedEventArgs e)
         {
-            MainFrame.Navigate(new AccPage());
+            if (AppSession.CurrentUser == null)
+            {
+                MessageBox.Show("Необходимо войти в аккаунт.");
+                MainFrame.Navigate(new LoginPage());
+            }
+            else
+            {
+                if (AppSession.CurrentUser.IDRole == 3)
+                {
+                    MainFrame.Navigate(new AccPage());
+                }
+                if (AppSession.CurrentUser.IDRole == 1)
+                {
+                    MainFrame.Navigate(new AdminPage());
+                }
+                if (AppSession.CurrentUser.IDRole == 2)
+                {
+                    MainFrame.Navigate(new MasterPage());
+                }
+            }
         }
 
-        private void Reg_Click(object sender, RoutedEventArgs e)
+        private void Main_Click(object sender, RoutedEventArgs e)
         {
-            MainFrame.Navigate(new RegPage());
+            MainFrame.Navigate(new StartPage());
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using KursRab.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,6 +24,47 @@ namespace KursRab.Pages
         public RegPage()
         {
             InitializeComponent();
+        }
+        private void Reg_Click(object sender, RoutedEventArgs e)
+        {
+            string N = name.Text;
+            string L = login.Text;
+            string P = password.Text;
+            PotteryStudioEntities db = new PotteryStudioEntities();
+            {
+                var user = db.User.AsNoTracking().FirstOrDefault(u => u.Login == L);
+                if (user != null)
+
+                {
+                    MessageBox.Show("Пользователь с таким логином уже существует!");
+                    return;
+                }
+            }
+            if (string.IsNullOrWhiteSpace(N) || string.IsNullOrWhiteSpace(L) || string.IsNullOrWhiteSpace(P))
+            {
+                MessageBox.Show("Заполните все поля!");
+                return;
+            }
+            else {
+                List<User> users = Core.Context.User.ToList();
+                User newUser = new User // создание нового пользователя
+                {
+                    Name = N,
+                    Login = L,
+                    Password = P,
+                    IDRole = 3,
+                };
+
+                Core.Context.User.Add(newUser);
+                Core.Context.SaveChanges();
+                AppSession.CurrentUser = newUser;
+                UserInfo.kupt = newUser;
+                login.Clear();
+                password.Clear();
+                name.Clear();
+                MessageBox.Show("Пользователь успешно зарегистрирован!");    
+                NavigationService.Navigate(new AccPage());
+            }  
         }
     }
 }

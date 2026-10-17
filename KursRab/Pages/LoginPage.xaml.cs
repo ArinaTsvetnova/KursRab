@@ -51,20 +51,20 @@ namespace KursRab.Pages
             AppSession.CurrentUser = user;
             if (AppSession.CurrentUser != null)
             {
-                //switch (AppSession.CurrentUser.Role)
-                //{
-                //    case 0: // Никто
-                //        break;
-                //    case 1: // Админ
-                //        NavigationService.Navigate(new MasterPageView());
-                //        break;
-                //    case 2: // Мастер
-                //        NavigationService.Navigate(new ManagerPageView());
-                //        break;
-                //    case 3: // Клиент
-                //        NavigationService.Navigate(new AdminPageView());
-                //        break;
-                //}
+                switch (AppSession.CurrentUser.IDRole)
+                {
+                    case 0: // Никто
+                        break;
+                    case 1: // Админ
+                        NavigationService.Navigate(new AdminPage());
+                        break;
+                    case 2: // Мастер
+                        NavigationService.Navigate(new MasterPage());
+                        break;
+                    case 3: // Клиент
+                        NavigationService.Navigate(new AccPage());
+                        break;
+                }
             }
         }
 
@@ -74,9 +74,9 @@ namespace KursRab.Pages
             TextPassword.Clear();
         }
 
-        private void Exit_Click(object sender, RoutedEventArgs e)
+        private void ToReg_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new StartPage());
+            NavigationService.Navigate(new RegPage());
         }
     }
 }

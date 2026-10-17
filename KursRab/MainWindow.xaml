@@ -12,12 +12,11 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Button x:Name="StyleChange" ToolTip="Смена стиля" Width="35" Height="35" Content="🖌" Click="StyleChange_Click" HorizontalAlignment="Left" Margin="5"/>
-        <Button x:Name="StyleChange1" ToolTip="Смена стиля" Width="35" Height="35" Content="🖌" Click="StyleChange1_Click" Visibility="Hidden" HorizontalAlignment="Left" Margin="5"/>
-        <TextBlock x:Name="name"  Text="🏠Домик для глины" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="30" FontFamily="Monotype Corsiva" />
-        <Button x:Name="Acc" Visibility="Hidden" Content="Вход в акк" Width="80" Height="40" HorizontalAlignment="Right" Margin="5" Click="Acc_Click"/>
-        <StackPanel Orientation="Horizontal" Grid.Row="0" HorizontalAlignment="Right">
-            <Button x:Name="AccEnter" Content="Вход в акк" Width="80" Height="40" HorizontalAlignment="Right" Margin="5" Click="AccEnter_Click"/>
-            <Button x:Name="Reg" Content="Регистрация" Width="80" Height="40" HorizontalAlignment="Left" Margin="5" Click="Reg_Click"/>
+        <Button x:Name="StyleChange1" ToolTip="Смена стиля" Width="35" Height="35" Content="🖌" Click="StyleChange1_Click" HorizontalAlignment="Left" Margin="5"/>
+        <TextBlock x:Name="name" Text="🏠Домик для глины" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="30" FontFamily="Monotype Corsiva" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="Main" Content="Главная" Width="80" Height="40" Margin="5" Click="Main_Click"/>
+            <Button x:Name="Acc" Content="Аккаунт" Width="80" Height="40" Margin="5" Click="Acc_Click"/>
         </StackPanel>
         <Frame Grid.Row="1" Grid.Column="1" x:Name="MainFrame" Source="Pages/StartPage.xaml" NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated"/>
     </Grid>
