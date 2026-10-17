@@ -14,9 +14,9 @@
             <TextBlock Text="Введите имя" FontSize="20" HorizontalAlignment="Center" Margin="5"/>
             <TextBox x:Name="name" FontSize="11" Height="40" Width="300" Margin="3" ToolTip="Поле ввода имени пользователя"/>
             <TextBlock Text="Введите пароль" FontSize="20" HorizontalAlignment="Center" Margin="3"/>
-            <TextBox x:Name="login" FontSize="11" Height="40" Width="300" Margin="3" ToolTip="Поле ввода логина пользователя"/>
+            <PasswordBox x:Name="password" FontSize="11" Height="40" Width="300" Margin="3" ToolTip="Поле ввода логина пользователя"/>
             <TextBlock Text="Введите логин" FontSize="20" HorizontalAlignment="Center" Margin="3"/>
-            <TextBox x:Name="password" FontSize="11" Height="40" Width="300" Margin="3" ToolTip="Поле ввода пароля пользователя"/>
+            <TextBox x:Name="login" FontSize="11" Height="40" Width="300" Margin="3" ToolTip="Поле ввода пароля пользователя"/>
             <Button x:Name="Reg" Content="Зарегистрировать" Width="130" Height="40" FontSize="14" Click="Reg_Click" Margin="3"/>
         </StackPanel>
     </Grid>

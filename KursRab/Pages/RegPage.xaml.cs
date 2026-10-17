@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -13,6 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Security.Cryptography;
 
 namespace KursRab.Pages
 {
@@ -29,7 +31,7 @@ namespace KursRab.Pages
         {
             string N = name.Text;
             string L = login.Text;
-            string P = password.Text;
+            string P = GetHash(password.Password);
             PotteryStudioEntities db = new PotteryStudioEntities();
             {
                 var user = db.User.AsNoTracking().FirstOrDefault(u => u.Login == L);
@@ -65,6 +67,14 @@ namespace KursRab.Pages
                 MessageBox.Show("Пользователь успешно зарегистрирован!");    
                 NavigationService.Navigate(new AccPage());
             }  
+        }
+        public static string GetHash(String password)
+        {
+            using (var hash = SHA1.Create())
+            {
+                return
+                string.Concat(hash.ComputeHash(Encoding.UTF8.GetBytes(password)).Select(x => x.ToString("X2")));
+            }
         }
     }
 }

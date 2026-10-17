@@ -25,7 +25,6 @@ namespace KursRab.Pages
         {
             InitializeComponent();  
         }
-        private int failedAttempts = 0;
         private User currentUser;
         private void Enter_Click(object sender, RoutedEventArgs e)
         {
