@@ -13,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Security.Cryptography;
 
 namespace KursRab.Pages
 {
@@ -21,6 +22,7 @@ namespace KursRab.Pages
     /// </summary>
     public partial class LoginPage : Page
     {
+        private int failedAttempts = 0;
         public LoginPage()
         {
             InitializeComponent();  
@@ -36,37 +38,52 @@ namespace KursRab.Pages
                 MessageBox.Show("Пожалуйста, заполните все поля.");
                 return;
             }
-            var user = Core.Context.User.FirstOrDefault(u => u.Login == login);
-            if (user == null)
+            string hashedPassword = GetHash(TextPassword.Password);
+
+            using (var db = new PotteryStudioEntities())
             {
-                MessageBox.Show("Пользователь с таким логином не найден.");
-                return;
-            }
-            if (user.Password != password)
-            {
-                MessageBox.Show("Неверный пароль.");
-                return;
-            }
-            AppSession.CurrentUser = user;
-            if (AppSession.CurrentUser != null)
-            {
-                switch (AppSession.CurrentUser.IDRole)
+                var user = db.User.AsNoTracking().FirstOrDefault(u => u.Login == TextLogin.Text);
+                if (user == null)
                 {
-                    case 0: // Никто
-                        break;
-                    case 1: // Админ
-                        NavigationService.Navigate(new AdminPage());
-                        break;
-                    case 2: // Мастер
-                        NavigationService.Navigate(new MasterPage());
-                        break;
-                    case 3: // Клиент
-                        NavigationService.Navigate(new AccPage());
-                        break;
+                    MessageBox.Show("Пользователь с таким логином не найден.");
+                    return;
                 }
+                if (user.Password != password)
+                {
+                    failedAttempts = failedAttempts + 1;
+
+                    if (failedAttempts >= 3)
+                    {
+                        MessageBox.Show("Слишком много неудачных попыток. Введите капчу.");
+                        CaptchaSwitch();
+                        CaptchaChange();
+                    }
+                    else
+                    {
+                        MessageBox.Show($"Неверный пароль. Осталось попыток: {3 - failedAttempts}");
+                    }
+                    return;
+                }
+                AppSession.CurrentUser = user;
+                    if (AppSession.CurrentUser != null)
+                    {
+                        switch (AppSession.CurrentUser.IDRole)
+                        {
+                            case 0: // Никто
+                                break;
+                            case 1: // Админ
+                                NavigationService.Navigate(new AdminPage());
+                                break;
+                            case 2: // Мастер
+                                NavigationService.Navigate(new MasterPage());
+                                break;
+                            case 3: // Клиент
+                                NavigationService.Navigate(new AccPage());
+                                break;
+                        }
+                    }
             }
         }
-
         private void Back_Click(object sender, RoutedEventArgs e)
         {
             TextLogin.Clear();
@@ -76,6 +93,97 @@ namespace KursRab.Pages
         private void ToReg_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new RegPage());
+        }
+        public static string GetHash(String password)
+        {
+            using (var hash = SHA1.Create())
+            {
+                return
+                string.Concat(hash.ComputeHash(Encoding.UTF8.GetBytes(password)).Select(x =>x.ToString("X2")));
+            }
+        }
+        public void CaptchaSwitch()
+        {
+            switch (captcha.Visibility)
+            {
+                case Visibility.Visible:
+                    TextLogin.Clear();
+                    TextPassword.Clear();
+
+                    captcha.Visibility = Visibility.Hidden;
+                    captchaInput.Visibility = Visibility.Hidden;
+                    labelCaptcha.Visibility = Visibility.Hidden;
+                    submitCaptcha.Visibility = Visibility.Hidden;
+
+                    labelLogin.Visibility = Visibility.Visible;
+                    labelPass.Visibility = Visibility.Visible;
+                    TextLogin.Visibility = Visibility.Visible;
+                    TextPassword.Visibility = Visibility.Visible;
+
+                    //ButtonChangePassword.Visibility = Visibility.Visible;
+                    Enter.Visibility = Visibility.Visible;
+                    ToReg.Visibility = Visibility.Visible;
+                    return;
+                case Visibility.Hidden:
+                    captcha.Visibility = Visibility.Visible;
+                    captchaInput.Visibility = Visibility.Visible;
+                    labelCaptcha.Visibility = Visibility.Visible;
+                    submitCaptcha.Visibility = Visibility.Visible;
+
+                    labelLogin.Visibility = Visibility.Hidden;
+                    labelPass.Visibility = Visibility.Hidden;
+                    TextLogin.Visibility = Visibility.Hidden;
+                    TextPassword.Visibility = Visibility.Hidden;
+
+                    //ButtonChangePassword.Visibility = Visibility.Hidden;
+                    Enter.Visibility = Visibility.Hidden;
+                    ToReg.Visibility = Visibility.Hidden;
+                    return;
+            }
+        }
+        public void CaptchaChange()
+
+        {
+            String allowchar = " ";
+            allowchar = "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z";
+            allowchar += "a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,y,z";
+            allowchar += "1,2,3,4,5,6,7,8,9,0";
+            char[] a = { ',' };
+            String[] ar = allowchar.Split(a);
+            String pwd = "";
+            string temp = "";
+            Random r = new Random();
+
+            for (int i = 0; i < 6; i++)
+            {
+                temp = ar[(r.Next(0, ar.Length))];
+                pwd += temp;
+            }
+            captcha.Text = pwd;
+        }
+        private void submitCaptcha_Click(object sender, RoutedEventArgs e)
+        {
+            if (captchaInput.Text != captcha.Text)
+            {
+                MessageBox.Show("Неверно введена капча", "Ошибка");
+                CaptchaChange();
+
+            }
+            else
+            {
+                MessageBox.Show("Капча введена успешно, можете продолжить авторизацию", "Успех");
+                CaptchaSwitch();
+                failedAttempts = 0;
+            }
+        }
+        private void textBox_PreviewExecuted(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (e.Command == ApplicationCommands.Copy ||
+            e.Command == ApplicationCommands.Cut ||
+            e.Command == ApplicationCommands.Paste)
+            {
+                e.Handled = true;
+            }
         }
     }
 }

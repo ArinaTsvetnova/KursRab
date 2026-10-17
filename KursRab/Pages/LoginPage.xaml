@@ -20,11 +20,11 @@
         </Grid.RowDefinitions>
         <TextBlock Text="Авторизация" FontSize="30" HorizontalAlignment="Center"/>
         <StackPanel Grid.Row="1" Margin="5">
-            <TextBlock Text="Логин" Margin="5"/>
+            <TextBlock x:Name="labelLogin" Text="Логин" Margin="5"/>
             <TextBox x:Name="TextLogin" Height="40" Padding="8,0" FontSize="14" ToolTip="Поле для ввода логина пользователя"/>
         </StackPanel>
         <StackPanel Grid.Row="2" Margin="5">
-            <TextBlock Text="Пароль" Margin="5"/>
+            <TextBlock x:Name="labelPass" Text="Пароль" Margin="5"/>
             <PasswordBox x:Name="TextPassword" Height="40" Padding="8,0" FontSize="14" ToolTip="Поле для ввода пароля пользователя"/>
         </StackPanel>
         <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
@@ -35,5 +35,10 @@
             <TextBlock Text="Нет аккаунта? Вперед на страницу регистрации!" VerticalAlignment="Center"/>
             <Button x:Name ="ToReg" Content="Регистрация" Width="90" Height="20" Margin="5" HorizontalAlignment="Right" Grid.Row="5" Click="ToReg_Click"/>
         </StackPanel>
+        <TextBox Grid.Column="1" CommandManager.PreviewExecuted="textBox_PreviewExecuted" ContextMenu="{x:Null}" Visibility="Hidden" x:Name="captcha" Height="42" Foreground="Red" FontStyle="Italic" FontWeight="Heavy"
+        VerticalAlignment="Top" Width="156" Background="{x:Null}" FontStretch="UltraCondensed" IsReadOnly="True" HorizontalContentAlignment="Center" HorizontalAlignment="Right" Margin="0,96,322,0" VerticalContentAlignment="Center" FontSize="20" />
+        <TextBox Grid.Column="1" Visibility="Hidden" x:Name="captchaInput" HorizontalAlignment="Left" Height="34" Margin="49,183,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="160" />
+        <Button x:Name="submitCaptcha" Margin="69,20,0,0" Visibility="Hidden" Height="34" Content="Подтвердить" ToolTip="Подтвердить ввод капчи" Grid.Row="1" HorizontalAlignment="Left" Width="120" VerticalAlignment="Top" Grid.Column="1" Click="submitCaptcha_Click" />
+        <Label Content="Капча:" Visibility="Hidden" Name="labelCaptcha" Margin="178,104,0,87" HorizontalAlignment="Left" Width="54" />
     </Grid>
 </Page>
