@@ -25,6 +25,7 @@
         <AssociationConnector Association="PotteryStudioModel.FK__UserServi__IDSer__4CA06362" ManuallyRouted="false" />
         <AssociationConnector Association="PotteryStudioModel.FK__UserServi__IDUse__46E78A0C" ManuallyRouted="false" />
         <AssociationConnector Association="PotteryStudioModel.FK__WorkDay__IDWeekd__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="PotteryStudioModel.FK_Application_Service" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -48,7 +48,7 @@ namespace KursRab.Pages
                     MessageBox.Show("Пользователь с таким логином не найден.");
                     return;
                 }
-                if (user.Password != password)
+                if (user.Password != GetHash(TextPassword.Password))
                 {
                     failedAttempts = failedAttempts + 1;
 
@@ -64,6 +64,7 @@ namespace KursRab.Pages
                     }
                     return;
                 }
+                MessageBox.Show("Вы успешно вошли в аккаунт!");
                 AppSession.CurrentUser = user;
                     if (AppSession.CurrentUser != null)
                     {

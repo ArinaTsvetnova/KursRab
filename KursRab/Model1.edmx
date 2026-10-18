@@ -16,6 +16,8 @@
           <Property Name="Description" Type="nvarchar(max)" />
           <Property Name="Status" Type="bit" Nullable="false" />
           <Property Name="PepQuantity" Type="int" Nullable="false" />
+          <Property Name="IDService" Type="int" />
+          <Property Name="Pay" Type="nchar" MaxLength="10" />
         </EntityType>
         <EntityType Name="DayTime">
           <Key>
@@ -216,6 +218,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Application_Service">
+          <End Role="Service" Type="Self.Service" Multiplicity="0..1" />
+          <End Role="Application" Type="Self.Application" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Application">
+              <PropertyRef Name="IDService" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="Хранилище PotteryStudioModelContainer">
           <EntitySet Name="Application" EntityType="Self.Application" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DayTime" EntityType="Self.DayTime" Schema="dbo" store:Type="Tables" />
@@ -267,6 +281,10 @@
             <End Role="Weekday" EntitySet="Weekday" />
             <End Role="WorkDay" EntitySet="WorkDay" />
           </AssociationSet>
+          <AssociationSet Name="FK_Application_Service" Association="Self.FK_Application_Service">
+            <End Role="Service" EntitySet="Service" />
+            <End Role="Application" EntitySet="Application" />
+          </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
     <!-- CSDL content -->
@@ -286,6 +304,9 @@
           <NavigationProperty Name="User" Relationship="Self.FK__Applicati__IDMas__4AB81AF0" FromRole="Application" ToRole="User" />
           <NavigationProperty Name="User1" Relationship="Self.FK__Applicati__IDUse__49C3F6B7" FromRole="Application" ToRole="User" />
           <NavigationProperty Name="WorkDay" Relationship="Self.FK__Applicati__IDWor__4D94879B" FromRole="Application" ToRole="WorkDay" />
+          <Property Name="IDService" Type="Int32" />
+          <Property Name="Pay" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <NavigationProperty Name="Service" Relationship="PotteryStudioModel.FK_Application_Service" FromRole="Application" ToRole="Service" />
         </EntityType>
         <EntityType Name="DayTime">
           <Key>
@@ -326,6 +347,7 @@
           <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="PepQuantity" Type="Int32" Nullable="false" />
           <NavigationProperty Name="UserService" Relationship="Self.FK__UserServi__IDSer__4CA06362" FromRole="Service" ToRole="UserService" />
+          <NavigationProperty Name="Application" Relationship="PotteryStudioModel.FK_Application_Service" FromRole="Service" ToRole="Application" />
         </EntityType>
         <EntityType Name="sysdiagrams">
           <Key>
@@ -554,7 +576,23 @@
             <End Role="Weekday" EntitySet="Weekday" />
             <End Role="WorkDay" EntitySet="WorkDay" />
           </AssociationSet>
+          <AssociationSet Name="FK_Application_Service" Association="PotteryStudioModel.FK_Application_Service">
+            <End Role="Service" EntitySet="Service" />
+            <End Role="Application" EntitySet="Application" />
+          </AssociationSet>
         </EntityContainer>
+        <Association Name="FK_Application_Service">
+          <End Type="PotteryStudioModel.Service" Role="Service" Multiplicity="0..1" />
+          <End Type="PotteryStudioModel.Application" Role="Application" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Application">
+              <PropertyRef Name="IDService" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -564,6 +602,8 @@
           <EntitySetMapping Name="Application">
             <EntityTypeMapping TypeName="PotteryStudioModel.Application">
               <MappingFragment StoreEntitySet="Application">
+                <ScalarProperty Name="Pay" ColumnName="Pay" />
+                <ScalarProperty Name="IDService" ColumnName="IDService" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="IDUser" ColumnName="IDUser" />
                 <ScalarProperty Name="IDMaster" ColumnName="IDMaster" />

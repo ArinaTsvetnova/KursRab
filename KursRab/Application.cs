@@ -21,9 +21,12 @@ namespace KursRab
         public string Description { get; set; }
         public bool Status { get; set; }
         public int PepQuantity { get; set; }
+        public Nullable<int> IDService { get; set; }
+        public string Pay { get; set; }
     
         public virtual User User { get; set; }
         public virtual User User1 { get; set; }
         public virtual WorkDay WorkDay { get; set; }
+        public virtual Service Service { get; set; }
     }
 }

@@ -18,6 +18,7 @@ namespace KursRab
         public Service()
         {
             this.UserService = new HashSet<UserService>();
+            this.Application = new HashSet<Application>();
         }
     
         public int ID { get; set; }
@@ -29,5 +30,7 @@ namespace KursRab
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserService> UserService { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Application> Application { get; set; }
     }
 }
