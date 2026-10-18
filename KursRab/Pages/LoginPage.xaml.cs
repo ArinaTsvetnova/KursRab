@@ -86,8 +86,55 @@ namespace KursRab.Pages
         }
         private void Back_Click(object sender, RoutedEventArgs e)
         {
-            TextLogin.Clear();
-            TextPassword.Clear();
+            pas.Visibility = Visibility.Visible;
+            Back.Visibility = Visibility.Collapsed;
+            Back2.Visibility = Visibility.Visible;
+        }
+        private void Back2_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrEmpty(TextLogin.Text) || string.IsNullOrEmpty(TextPassword.Password) || string.IsNullOrEmpty(TextPassword2.Password))
+            {
+                MessageBox.Show("Все поля обязательны к заполнению!");
+                return;
+            }
+            string hashedPass = GetHash(TextPassword.Password);
+            User user = Core.Context.User.FirstOrDefault(u => u.Login == TextLogin.Text);
+            if (user == null)
+            {
+                MessageBox.Show("Пользователь с таким логином не найден!");
+                return;
+            }
+            if (TextPassword.Password != TextPassword2.Password)
+            {
+                MessageBox.Show("Пароли не совпадают!");
+            }
+            else
+            {
+                user.Password = GetHash(TextPassword2.Password);
+                Core.Context.SaveChanges();
+                MessageBox.Show("Пароль успешно изменен!");
+                AppSession.CurrentUser = user;
+                if (AppSession.CurrentUser != null)
+                {
+                    switch (AppSession.CurrentUser.IDRole)
+                    {
+                        case 0: // Никто
+                            break;
+                        case 1: // Админ
+                            NavigationService.Navigate(new AdminPage());
+                            break;
+                        case 2: // Мастер
+                            NavigationService.Navigate(new MasterPage());
+                            break;
+                        case 3: // Клиент
+                            NavigationService.Navigate(new AccPage());
+                            break;
+                    }
+                }
+                pas.Visibility = Visibility.Collapsed;
+                Back.Visibility = Visibility.Visible;
+                Back2.Visibility = Visibility.Collapsed;
+            }
         }
 
         private void ToReg_Click(object sender, RoutedEventArgs e)

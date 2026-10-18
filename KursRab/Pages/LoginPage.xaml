@@ -16,6 +16,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <TextBlock Text="Авторизация" FontSize="30" HorizontalAlignment="Center"/>
@@ -27,9 +28,14 @@
             <TextBlock x:Name="labelPass" Text="Пароль" Margin="5"/>
             <PasswordBox x:Name="TextPassword" Height="40" Padding="8,0" FontSize="14" ToolTip="Поле для ввода пароля пользователя"/>
         </StackPanel>
+        <StackPanel x:Name="pas" Visibility="Collapsed" Grid.Row="3" Margin="5">
+            <TextBlock x:Name="labelPass2" Text="Повторите пароль" Margin="5"/>
+            <PasswordBox x:Name="TextPassword2" Height="40" Padding="8,0" FontSize="14" ToolTip="Поле для повторного ввода пароля пользователя"/>
+        </StackPanel>
         <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
             <Button x:Name ="Enter" Content="Войти" Width="120" Height="40" Margin="5" Click="Enter_Click"/>
-            <Button x:Name ="Back" Content="Отмена" Width="120" Height="40" Margin="5" Click="Back_Click"/>
+            <Button x:Name ="Back" Visibility="Visible" Content="Смена пароля" Width="120" Height="40" Margin="5" Click="Back_Click"/>
+            <Button x:Name ="Back2" Visibility="Collapsed" Content="Запомнить" Width="120" Height="40" Margin="5" Click="Back2_Click"/>
         </StackPanel>
         <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Center">
             <TextBlock Text="Нет аккаунта? Вперед на страницу регистрации!" VerticalAlignment="Center"/>
