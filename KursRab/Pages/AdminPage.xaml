@@ -9,6 +9,83 @@
       Title="AdminPage">
 
     <Grid>
-        
+        <StackPanel>
+            <TabControl x:Name="Acc" Grid.Row="1" Width="750" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5">
+                <TabItem Name="client" Header="Клиенты" FontSize="15" Height="40" Width="110">
+                    <ListBox x:Name="Client" Width="750" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="4" d:ItemsSource="{d:SampleData ItemCount=5}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Width="800">
+                                    <TextBlock Text="{Binding Name}" Margin="5"/>
+                                    <Button x:Name ="Delite" Content="Удалить" Width="100" Height="40" Margin="5" HorizontalAlignment="Left" Click="Delite_Click"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                    </ListBox>
+                </TabItem>
+                <TabItem Name="master" Header="Мастера" FontSize="15" Height="40" Width="110">
+                    <ListBox x:Name="Master" Width="750" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="4" d:ItemsSource="{d:SampleData ItemCount=5}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Width="800">
+                                    <TextBlock Text="{Binding Name}" Margin="5"/>
+                                    <Button x:Name ="DeliteM" Content="Удалить" Width="100" Height="40" Margin="5" HorizontalAlignment="Left" Click="DeliteM_Click"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                    </ListBox>
+                </TabItem>
+                <TabItem Name="applic" Header="Заявки" FontSize="15" Height="40" Width="110">
+                    <ListBox x:Name="Aplic" Width="750" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="4" d:ItemsSource="{d:SampleData ItemCount=5}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Width="800">
+                                    <TextBlock Text="{Binding Name}" Margin="5"/>
+                                    <TextBlock Text="{Binding User.Name}" Margin="5"/>
+                                    <TextBlock Text="{Binding Status}" Margin="5"/>
+                                    <Button x:Name ="StatChange" Content="Смена статуса" Width="110" Height="40" Margin="5" HorizontalAlignment="Left" Click="StatChange_Click"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                    </ListBox>
+                </TabItem>
+                <TabItem Name="rew" Header="Отчёты" FontSize="15" Height="40" Width="110">
+                    <ListBox x:Name="Rewie" Width="750" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="4" d:ItemsSource="{d:SampleData ItemCount=5}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Width="800">
+                                    <TextBlock Text="{Binding User.Name}" Margin="5"/>
+                                    <TextBlock Text="{Binding Rating}" Margin="5"/>
+                                    <TextBlock Text="{Binding Text}" Margin="5" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                    </ListBox>
+                </TabItem>
+                <TabItem Name="al" Header="Выход" FontSize="15" Height="40" Width="110">
+                    <Button x:Name="Exit" Content="Выйти" Margin="5" Width="90" Height="40" Click="Exit_Click"/>
+                </TabItem>
+            </TabControl>
+        </StackPanel>
     </Grid>
 </Page>
