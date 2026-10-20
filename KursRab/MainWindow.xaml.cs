@@ -21,8 +21,10 @@ namespace KursRab
     /// <summary>
     /// Логика взаимодействия для MainWindow.xaml
     /// </summary>
+    
     public partial class MainWindow : Window
     {
+        private bool isDark = false;
         public MainWindow()
         {
             InitializeComponent();
@@ -32,28 +34,12 @@ namespace KursRab
         }
         private void StyleChange_Click(object sender, RoutedEventArgs e)
         {
-            if (StyleChange1.Visibility == Visibility.Hidden)
-            {
-                var uri1 = new Uri("Dictionary1.xaml", UriKind.Relative);
-                ResourceDictionary resourceDict = System.Windows.Application.LoadComponent(uri1) as ResourceDictionary;
-                System.Windows.Application.Current.Resources.Clear();
-                System.Windows.Application.Current.Resources.MergedDictionaries.Add(resourceDict);
-                StyleChange.Visibility = Visibility.Hidden;
-                StyleChange1.Visibility = Visibility.Visible;
-            }
-        }
-        private void StyleChange1_Click(object sender, RoutedEventArgs e)
-        {
-            if (StyleChange.Visibility == Visibility.Hidden)
-            {
-                var uri2 = new Uri("Dictionary.xaml", UriKind.Relative);
-                ResourceDictionary resourceDict = System.Windows.Application.LoadComponent(uri2) as ResourceDictionary;
-                System.Windows.Application.Current.Resources.Clear();
-                System.Windows.Application.Current.Resources.MergedDictionaries.Add(resourceDict);
-                StyleChange1.Visibility = Visibility.Hidden;
-                StyleChange.Visibility = Visibility.Visible;
-            }
-
+            isDark = !isDark;
+            var uri = new Uri(isDark ? "Dictionary.xaml" : "Dictionary1.xaml", UriKind.Relative);
+            var dict = System.Windows.Application.LoadComponent(uri) as ResourceDictionary;
+            var dicts = System.Windows.Application.Current.Resources.MergedDictionaries;
+            dicts.Clear();
+            dicts.Add(dict);
         }
 
         private void Acc_Click(object sender, RoutedEventArgs e)

@@ -42,10 +42,19 @@ namespace KursRab.Pages
                 userss.Name = namee.Text;
                 Core.Context.SaveChanges();
             }
-            if (loginn.Text != userss.Login)
+            var user = Core.Context.User.AsNoTracking().FirstOrDefault(u => u.Login == loginn.Text);
+            if (user == null)
             {
-                userss.Login = loginn.Text;
-                Core.Context.SaveChanges();
+                if (loginn.Text != userss.Login && user != null)
+                {
+                    userss.Login = loginn.Text;
+                    Core.Context.SaveChanges();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Пользователь с таким логином уже существует!");
+                return;
             }
             if (Convert.ToInt32(rolee.Text) != userss.IDRole)
             {

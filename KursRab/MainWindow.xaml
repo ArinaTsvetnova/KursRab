@@ -12,7 +12,6 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Button x:Name="StyleChange" ToolTip="Смена стиля" Width="35" Height="35" Content="🖌" Click="StyleChange_Click" HorizontalAlignment="Left" Margin="5"/>
-        <Button x:Name="StyleChange1" ToolTip="Смена стиля" Width="35" Height="35" Content="🖌" Click="StyleChange1_Click" HorizontalAlignment="Left" Margin="5"/>
         <TextBlock x:Name="name" Text="🏠Домик для глины" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="30" FontFamily="Monotype Corsiva" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
             <Button x:Name="Main" Content="Главная" Width="80" Height="40" Margin="5" Click="Main_Click"/>

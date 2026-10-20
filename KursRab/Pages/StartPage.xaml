@@ -20,16 +20,16 @@
             <TextBlock Text="Сортировка:" VerticalAlignment="Center" Margin="5" ToolTip="Выберите тип сортировки"/>
             <ComboBox x:Name="CbSort" Width="120" Height="30" SelectionChanged="CbSort_SelectionChanged" Margin="5"/>
             <TextBlock Text="Мастер:" VerticalAlignment="Center" Margin="5"/>
-            <ComboBox x:Name="CbGenreFilter" Width="120" Height="30" SelectionChanged="CbGenreFilter_SelectionChanged" ToolTip="Выберитее мастера"/>
+            <ComboBox x:Name="CbFilter" Width="120" Height="30" SelectionChanged="CbGenreFilter_SelectionChanged" ToolTip="Выберитее мастера"/>
         </StackPanel>
-        <ListBox x:Name="LbBooks" Height="600" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="1" d:ItemsSource="{d:SampleData ItemCount=5}">
+        <ListBox x:Name="LbServices" Height="600" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="1" d:ItemsSource="{d:SampleData ItemCount=5}">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Width="200">
                         <Image Source="{Binding Image}" />
                         <TextBlock Text="{Binding Name}"/>
                         <TextBlock Text="{Binding Price}"/>
-                        <Button x:Name="BookCard" Content="Подробнее" Width="90" Height="40" Click="BookCard_Click"/>
+                        <Button x:Name="ServiceCard" Content="Подробнее" Width="90" Height="40" Click="ServiceCard_Click"/>
                     </StackPanel>
                 </DataTemplate>
             </ListBox.ItemTemplate>
