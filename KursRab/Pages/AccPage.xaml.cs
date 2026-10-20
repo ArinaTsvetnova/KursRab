@@ -28,6 +28,12 @@ namespace KursRab.Pages
             InitializeComponent();
             name.Text = AppSession.CurrentUser.Name;
             login.Text = AppSession.CurrentUser.Login;
+            Load();
+        }
+        private void Load()
+        {
+            Rewie.ItemsSource = null;
+            Aplic.ItemsSource = null;
             Rewie.ItemsSource = Core.Context.Review.Where(r => r.IDUser == AppSession.CurrentUser.ID).ToList();
             Aplic.ItemsSource = Core.Context.Application.Where(r => r.IDUser == AppSession.CurrentUser.ID).ToList();
         }
