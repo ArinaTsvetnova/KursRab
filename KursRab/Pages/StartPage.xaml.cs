@@ -41,7 +41,7 @@ namespace KursRab.Pages
                 },
                 new Sortir
                 {
-                    Name = "По количеству людей(1-2)",
+                    Name = "По количеству людей(от бол. к мен.)",
                 },
                 new Sortir
                 {
@@ -98,20 +98,6 @@ namespace KursRab.Pages
         {
             if (AppSession.CurrentUser == null)
             { MessageBox.Show("Войдите в аккаунт или зарегистрируйтесь!"); }
-            else
-            {
-                //Button btn = sender as Button;
-                //Books selectBook = btn.DataContext as Books;
-                //if (selectBook == null)
-                //{
-                //    MessageBox.Show("Книга недоступна, попробуйте зайти позднее");
-                //}
-                //NavigationService.Navigate(new BookCardPage(selectBook));
-                //if (NavigationService.CanGoForward)
-                //{
-                //    NavigationService.GoForward();
-                //}
-            }
         }
     }
 }

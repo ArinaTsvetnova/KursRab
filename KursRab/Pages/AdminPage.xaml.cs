@@ -26,6 +26,7 @@ namespace KursRab.Pages
         public AdminPage()
         {
             InitializeComponent();
+            name.Text = AppSession.CurrentUser.Name;
             Load();
         }
 
@@ -169,8 +170,7 @@ namespace KursRab.Pages
                 Microsoft.Office.Interop.Word.Range userRange = userParagraph.Range;
                 userRange.Text = user.Name;
                 userParagraph.set_Style("Заголовок 1");
-                userRange.ParagraphFormat.Alignment =
-                Microsoft.Office.Interop.Word.WdParagraphAlignment.wdAlignParagraphCenter;
+                userRange.ParagraphFormat.Alignment = Microsoft.Office.Interop.Word.WdParagraphAlignment.wdAlignParagraphCenter;
                 userRange.InsertParagraphAfter();
                 document.Paragraphs.Add();
 
@@ -179,13 +179,9 @@ namespace KursRab.Pages
 
                 Microsoft.Office.Interop.Word.Paragraph tableParagraph = document.Paragraphs.Add();
                 Microsoft.Office.Interop.Word.Range tableRange = tableParagraph.Range;
-                Microsoft.Office.Interop.Word.Table servicesTable = document.Tables.Add(tableRange,
-                userApplications.Count + 1, 2);
-                servicesTable.Borders.InsideLineStyle =
-                servicesTable.Borders.OutsideLineStyle =
-                Microsoft.Office.Interop.Word.WdLineStyle.wdLineStyleSingle;
-                servicesTable.Range.Cells.VerticalAlignment =
-                Microsoft.Office.Interop.Word.WdCellVerticalAlignment.wdCellAlignVerticalCenter;
+                Microsoft.Office.Interop.Word.Table servicesTable = document.Tables.Add(tableRange, userApplications.Count + 1, 2);
+                servicesTable.Borders.InsideLineStyle = servicesTable.Borders.OutsideLineStyle = Microsoft.Office.Interop.Word.WdLineStyle.wdLineStyleSingle;
+                servicesTable.Range.Cells.VerticalAlignment = Microsoft.Office.Interop.Word.WdCellVerticalAlignment.wdCellAlignVerticalCenter;
 
                 Microsoft.Office.Interop.Word.Range cellRange;
 
@@ -197,8 +193,7 @@ namespace KursRab.Pages
                 servicesTable.Rows[1].Range.Font.Name = "Times New Roman";
                 servicesTable.Rows[1].Range.Font.Size = 14;
                 servicesTable.Rows[1].Range.Bold = 1;
-                servicesTable.Rows[1].Range.ParagraphFormat.Alignment =
-                Microsoft.Office.Interop.Word.WdParagraphAlignment.wdAlignParagraphCenter;
+                servicesTable.Rows[1].Range.ParagraphFormat.Alignment = Microsoft.Office.Interop.Word.WdParagraphAlignment.wdAlignParagraphCenter;
 
                 for (int i = 0; i < userApplications.Count; i++)
                 {
@@ -240,13 +235,11 @@ namespace KursRab.Pages
 
             foreach (Microsoft.Office.Interop.Word.Section section in document.Sections)
             {
-                Microsoft.Office.Interop.Word.HeaderFooter footer =
-                section.Footers[Microsoft.Office.Interop.Word.WdHeaderFooterIndex.wdHeaderFooterPrimary];
+                Microsoft.Office.Interop.Word.HeaderFooter footer = section.Footers[Microsoft.Office.Interop.Word.WdHeaderFooterIndex.wdHeaderFooterPrimary];
                 footer.PageNumbers.Add(Microsoft.Office.Interop.Word.WdPageNumberAlignment.wdAlignPageNumberCenter);
             }
 
-            document.ActiveWindow.ActivePane.View.SeekView =
-            Microsoft.Office.Interop.Word.WdSeekView.wdSeekCurrentPageFooter;
+            document.ActiveWindow.ActivePane.View.SeekView = Microsoft.Office.Interop.Word.WdSeekView.wdSeekCurrentPageFooter;
 
             Object oMissing = System.Reflection.Missing.Value;
             Object TotalPages = Microsoft.Office.Interop.Word.WdFieldType.wdFieldNumPages;
@@ -262,18 +255,26 @@ namespace KursRab.Pages
 
             foreach (Microsoft.Office.Interop.Word.Section section in document.Sections)
             {
-                Microsoft.Office.Interop.Word.Range headerRange =
-                section.Headers[Microsoft.Office.Interop.Word.WdHeaderFooterIndex.wdHeaderFooterPrimary].Range;
-                headerRange.ParagraphFormat.Alignment =
-                Microsoft.Office.Interop.Word.WdParagraphAlignment.wdAlignParagraphCenter;
-                headerRange.Font.ColorIndex =
-                Microsoft.Office.Interop.Word.WdColorIndex.wdBlack;
+                Microsoft.Office.Interop.Word.Range headerRange = section.Headers[Microsoft.Office.Interop.Word.WdHeaderFooterIndex.wdHeaderFooterPrimary].Range;
+                headerRange.ParagraphFormat.Alignment = Microsoft.Office.Interop.Word.WdParagraphAlignment.wdAlignParagraphCenter;
+                headerRange.Font.ColorIndex = Microsoft.Office.Interop.Word.WdColorIndex.wdBlack;
                 headerRange.Font.Size = 10;
                 headerRange.Text = DateTime.Now.ToString("dd/MM/yyyy");
             }
 
             document.Close();
             application.Quit();
+        }
+
+        private void Redact_Click(object sender, RoutedEventArgs e)
+        {
+            Button btn = sender as Button;
+            User selectUser = btn.DataContext as User;
+            if (selectUser == null)
+            {
+                MessageBox.Show("Книга недоступна, попробуйте зайти позднее");
+            }
+            NavigationService.Navigate(new ClientRedactPage(selectUser));
         }
     }
 }

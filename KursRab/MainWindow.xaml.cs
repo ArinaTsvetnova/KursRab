@@ -46,8 +46,8 @@ namespace KursRab
         {
             if (StyleChange.Visibility == Visibility.Hidden)
             {
-                var uri1 = new Uri("Dictionary.xaml", UriKind.Relative);
-                ResourceDictionary resourceDict = System.Windows.Application.LoadComponent(uri1) as ResourceDictionary;
+                var uri2 = new Uri("Dictionary.xaml", UriKind.Relative);
+                ResourceDictionary resourceDict = System.Windows.Application.LoadComponent(uri2) as ResourceDictionary;
                 System.Windows.Application.Current.Resources.Clear();
                 System.Windows.Application.Current.Resources.MergedDictionaries.Add(resourceDict);
                 StyleChange1.Visibility = Visibility.Hidden;

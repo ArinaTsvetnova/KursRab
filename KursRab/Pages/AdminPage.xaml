@@ -19,6 +19,7 @@
                             <DataTemplate>
                                 <StackPanel Width="800">
                                     <TextBlock Text="{Binding Name}" Margin="5"/>
+                                    <Button x:Name ="Redact" Content="Редактировать" Width="110" Height="40" Margin="5" HorizontalAlignment="Left" Click="Redact_Click"/>
                                     <Button x:Name ="Delite" Content="Удалить" Width="100" Height="40" Margin="5" HorizontalAlignment="Left" Click="Delite_Click"/>
                                 </StackPanel>
                             </DataTemplate>
