@@ -13,4 +13,20 @@
     <Style TargetType="ListBox">
         <Setter Property="Background" Value="#FEFAF6"/>
     </Style>
+    <Style TargetType="ComboBox">
+        <Setter Property="Background" Value="#FEFAF6"/>
+        <Setter Property="Foreground" Value="#102C57"/>
+        <Setter Property="BorderBrush" Value="#FEFAF6"/>
+
+        <!-- Стиль для выпадающего списка -->
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="ComboBoxItem">
+                    <Setter Property="Background" Value="#FEFAF6"/>
+                    <Setter Property="Foreground" Value="#102C57"/>
+                    <Setter Property="Padding" Value="5"/>
+                </Style>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>

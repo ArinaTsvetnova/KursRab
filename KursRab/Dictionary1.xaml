@@ -13,4 +13,19 @@
     <Style TargetType="ListBox">
         <Setter Property="Background" Value="#102C57"/>
     </Style>
+    <Style TargetType="ComboBox">
+        <Setter Property="Background" Value="#102C57"/>
+        <Setter Property="Foreground" Value="#FEFAF6"/>
+        <Setter Property="BorderBrush" Value="#102C57"/>
+
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="ComboBoxItem">
+                    <Setter Property="Background" Value="#102C57"/>
+                    <Setter Property="Foreground" Value="#FEFAF6"/>
+                    <Setter Property="Padding" Value="5"/>
+                </Style>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>

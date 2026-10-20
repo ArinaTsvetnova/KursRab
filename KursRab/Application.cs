@@ -23,6 +23,7 @@ namespace KursRab
         public int PepQuantity { get; set; }
         public Nullable<int> IDService { get; set; }
         public string Pay { get; set; }
+        public System.DateTime Data { get; set; }
     
         public virtual User User { get; set; }
         public virtual User User1 { get; set; }

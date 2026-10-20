@@ -17,7 +17,8 @@
           <Property Name="Status" Type="bit" Nullable="false" />
           <Property Name="PepQuantity" Type="int" Nullable="false" />
           <Property Name="IDService" Type="int" />
-          <Property Name="Pay" Type="nchar" MaxLength="10" />
+          <Property Name="Pay" Type="nchar" MaxLength="10" Nullable="false" />
+          <Property Name="Data" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="DayTime">
           <Key>
@@ -305,8 +306,9 @@
           <NavigationProperty Name="User1" Relationship="Self.FK__Applicati__IDUse__49C3F6B7" FromRole="Application" ToRole="User" />
           <NavigationProperty Name="WorkDay" Relationship="Self.FK__Applicati__IDWor__4D94879B" FromRole="Application" ToRole="WorkDay" />
           <Property Name="IDService" Type="Int32" />
-          <Property Name="Pay" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="Pay" Type="String" MaxLength="10" FixedLength="true" Unicode="true" Nullable="false" />
           <NavigationProperty Name="Service" Relationship="PotteryStudioModel.FK_Application_Service" FromRole="Application" ToRole="Service" />
+          <Property Name="Data" Type="DateTime" Nullable="false" Precision="3" />
         </EntityType>
         <EntityType Name="DayTime">
           <Key>
@@ -602,6 +604,7 @@
           <EntitySetMapping Name="Application">
             <EntityTypeMapping TypeName="PotteryStudioModel.Application">
               <MappingFragment StoreEntitySet="Application">
+                <ScalarProperty Name="Data" ColumnName="Data" />
                 <ScalarProperty Name="Pay" ColumnName="Pay" />
                 <ScalarProperty Name="IDService" ColumnName="IDService" />
                 <ScalarProperty Name="ID" ColumnName="ID" />

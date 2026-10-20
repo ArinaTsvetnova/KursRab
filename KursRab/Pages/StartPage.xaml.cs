@@ -88,7 +88,7 @@ namespace KursRab.Pages
             LbServices.ItemsSource = null;
             var selectedMaster = CbFilter.SelectedItem as User;
             var filteredSrvice = service.Where(b => b.UserService.Any(bg => bg.IDUser == selectedMaster.ID)).ToList();
-            if (CbFilter.SelectedIndex == 13)
+            if (CbFilter.SelectedIndex == 26)
             {
                 LbServices.ItemsSource = Core.Context.Service;
             }

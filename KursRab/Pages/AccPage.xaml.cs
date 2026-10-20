@@ -40,7 +40,7 @@ namespace KursRab.Pages
 
         private void Exit_Click(object sender, RoutedEventArgs e)
         {
-            MessageBoxResult result = MessageBox.Show("Вы уверены, что хотите удалить этот элемент?","Подтверждение",MessageBoxButton.YesNo,MessageBoxImage.Question);
+            MessageBoxResult result = MessageBox.Show("Вы уверены, что хотите выйти?","Подтверждение",MessageBoxButton.YesNo,MessageBoxImage.Question);
 
             if (result == MessageBoxResult.Yes)
             {
