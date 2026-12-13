@@ -40,7 +40,7 @@ namespace KursRab.Pages
             }
             string hashedPassword = GetHash(TextPassword.Password);
 
-            using (var db = new PotteryStudiosEntities())
+            using (var db = new PotteryStudioEntities())
             {
                 var user = db.User.AsNoTracking().FirstOrDefault(u => u.Login == TextLogin.Text);
                 if (user == null)

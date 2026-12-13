@@ -110,8 +110,8 @@ namespace KursRab.Pages
                 var applications = Core.Context.Application.Where(a => a.IDMaster == masterr.ID).ToList();
                 Core.Context.Application.RemoveRange(applications);
 
-                var reviews = Core.Context.Review.Where(a => a.IDMaster == masterr.ID).ToList();
-                Core.Context.Review.RemoveRange(reviews);
+                //var reviews = Core.Context.Review.Where(a => a.IDService == Service.ID).ToList();
+                //Core.Context.Review.RemoveRange(reviews);
 
                 var userr = Core.Context.User.Where(a => a.ID == masterr.ID).ToList();
                 Core.Context.User.RemoveRange(userr);

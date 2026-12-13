@@ -140,7 +140,13 @@ namespace KursRab.Pages
 
         private void ServiceCard_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new ServiceCardPage());
+            Button btn = sender as Button;
+            Service selectService = btn.DataContext as Service;
+            if (selectService == null)
+            {
+                MessageBox.Show("Услуга недоступна, попробуйте зайти позднее");
+            }
+            NavigationService.Navigate(new ServiceCardPage(selectService));
         }
 
         private void Search_TextChanged(object sender, TextChangedEventArgs e)

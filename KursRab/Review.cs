@@ -16,11 +16,11 @@ namespace KursRab
     {
         public int ID { get; set; }
         public int IDUser { get; set; }
-        public int IDMaster { get; set; }
+        public int IDService { get; set; }
         public string Text { get; set; }
         public Nullable<bool> Status { get; set; }
     
+        public virtual Service Service { get; set; }
         public virtual User User { get; set; }
-        public virtual User User1 { get; set; }
     }
 }

@@ -13,6 +13,8 @@
     <Style TargetType="Button">
         <Setter Property="Foreground" Value="#102C57"/>
         <Setter Property="Background" Value="#DAC0A3"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Width" Value="100"/>
     </Style>
     <Style TargetType="ListBox">
         <Setter Property="Background" Value="#FEFAF6"/>

@@ -13,10 +13,10 @@ namespace KursRab
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class PotteryStudiosEntities : DbContext
+    public partial class PotteryStudioEntities : DbContext
     {
-        public PotteryStudiosEntities()
-            : base("name=PotteryStudiosEntities")
+        public PotteryStudioEntities()
+            : base("name=PotteryStudioEntities")
         {
         }
     

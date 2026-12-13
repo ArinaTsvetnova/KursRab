@@ -21,7 +21,6 @@ namespace KursRab
             this.Application1 = new HashSet<Application>();
             this.Favorites = new HashSet<Favorites>();
             this.Review = new HashSet<Review>();
-            this.Review1 = new HashSet<Review>();
             this.UserService = new HashSet<UserService>();
         }
     
@@ -30,6 +29,7 @@ namespace KursRab
         public string Login { get; set; }
         public string Password { get; set; }
         public int IDRole { get; set; }
+        public string Phone { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application> Application { get; set; }
@@ -39,8 +39,6 @@ namespace KursRab
         public virtual ICollection<Favorites> Favorites { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Review> Review { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Review> Review1 { get; set; }
         public virtual Role Role { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserService> UserService { get; set; }

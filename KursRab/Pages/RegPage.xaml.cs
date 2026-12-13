@@ -32,7 +32,7 @@ namespace KursRab.Pages
             string N = name.Text;
             string L = login.Text;
             string P = GetHash(password.Password);
-            PotteryStudiosEntities db = new PotteryStudiosEntities();
+            PotteryStudioEntities db = new PotteryStudioEntities();
             {
                 var user = db.User.AsNoTracking().FirstOrDefault(u => u.Login == L);
                 if (user != null)
