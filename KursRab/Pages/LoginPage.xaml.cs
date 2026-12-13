@@ -88,6 +88,7 @@ namespace KursRab.Pages
         private void Back_Click(object sender, RoutedEventArgs e)
         {
             pas.Visibility = Visibility.Visible;
+            Enter.Visibility = Visibility.Collapsed;
             Back.Visibility = Visibility.Collapsed;
             Back2.Visibility = Visibility.Visible;
         }
@@ -105,9 +106,13 @@ namespace KursRab.Pages
                 MessageBox.Show("Пользователь с таким логином не найден!");
                 return;
             }
-            if (TextPassword.Password != TextPassword2.Password)
+            else if (TextPassword.Password != TextPassword2.Password)
             {
                 MessageBox.Show("Пароли не совпадают!");
+            }
+            else if (user.Password == GetHash(TextPassword.Password) || user.Password == GetHash(TextPassword2.Password))
+            {
+                MessageBox.Show("Пароль никак не изменён!");
             }
             else
             {
@@ -168,9 +173,9 @@ namespace KursRab.Pages
                     TextLogin.Visibility = Visibility.Visible;
                     TextPassword.Visibility = Visibility.Visible;
 
-                    //ButtonChangePassword.Visibility = Visibility.Visible;
+                    Back.Visibility = Visibility.Visible;
                     Enter.Visibility = Visibility.Visible;
-                    ToReg.Visibility = Visibility.Visible;
+                    reg.Visibility = Visibility.Visible;
                     return;
                 case Visibility.Hidden:
                     captcha.Visibility = Visibility.Visible;
@@ -183,9 +188,9 @@ namespace KursRab.Pages
                     TextLogin.Visibility = Visibility.Hidden;
                     TextPassword.Visibility = Visibility.Hidden;
 
-                    //ButtonChangePassword.Visibility = Visibility.Hidden;
+                    Back.Visibility = Visibility.Hidden;
                     Enter.Visibility = Visibility.Hidden;
-                    ToReg.Visibility = Visibility.Hidden;
+                    reg.Visibility = Visibility.Hidden;
                     return;
             }
         }

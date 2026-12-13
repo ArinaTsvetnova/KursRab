@@ -52,6 +52,11 @@ namespace KursRab
                 Aft.Visibility = Visibility.Collapsed;
                 Main.Visibility = Visibility.Visible;
             }
+            else if (e.Content is Pages.RegPage)
+            {
+                Aft.Visibility = Visibility.Visible;
+                Main.Visibility = Visibility.Visible;
+            }
             else
             {
                 Main.Visibility = Visibility.Visible;

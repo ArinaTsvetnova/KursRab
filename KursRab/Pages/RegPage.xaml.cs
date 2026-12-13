@@ -47,7 +47,13 @@ namespace KursRab.Pages
                 MessageBox.Show("Заполните все поля!");
                 return;
             }
-            else {
+            else if (password.Password != password2.Password)
+            {
+                MessageBox.Show("Ваши пароли не совпадают!");
+                return;
+            }
+            else
+            {
                 List<User> users = Core.Context.User.ToList();
                 User newUser = new User // создание нового пользователя
                 {
@@ -64,7 +70,7 @@ namespace KursRab.Pages
                 login.Clear();
                 password.Clear();
                 name.Clear();
-                MessageBox.Show("Пользователь успешно зарегистрирован!");    
+                MessageBox.Show("Пользователь успешно зарегистрирован!");
                 NavigationService.Navigate(new AccPage());
             }  
         }

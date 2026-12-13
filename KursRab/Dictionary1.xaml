@@ -6,6 +6,10 @@
     <Style TargetType="TextBlock">
         <Setter Property="Foreground" Value="#FEFAF6"/>
     </Style>
+    <Style TargetType="TextBox">
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Height" Value="300"/>
+    </Style>
     <Style TargetType="Button">
         <Setter Property="Foreground" Value="#FEFAF6"/>
         <Setter Property="Background" Value="#DAC0A3"/>
