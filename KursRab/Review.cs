@@ -18,7 +18,7 @@ namespace KursRab
         public int IDUser { get; set; }
         public int IDService { get; set; }
         public string Text { get; set; }
-        public Nullable<bool> Status { get; set; }
+        public bool Status { get; set; }
     
         public virtual Service Service { get; set; }
         public virtual User User { get; set; }

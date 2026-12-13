@@ -19,15 +19,16 @@ namespace KursRab
         public int IDMaster { get; set; }
         public string Description { get; set; }
         public int PepQuantity { get; set; }
-        public Nullable<int> IDService { get; set; }
-        public string Pay { get; set; }
-        public Nullable<int> IDDayTime { get; set; }
-        public Nullable<int> IDStatus { get; set; }
+        public int IDService { get; set; }
+        public int IDPay { get; set; }
+        public int IDDayTime { get; set; }
+        public int IDStatus { get; set; }
         public Nullable<System.DateTime> Data { get; set; }
     
         public virtual User User { get; set; }
         public virtual User User1 { get; set; }
         public virtual DayTime DayTime { get; set; }
+        public virtual Pay Pay { get; set; }
         public virtual Service Service { get; set; }
         public virtual Status Status { get; set; }
     }

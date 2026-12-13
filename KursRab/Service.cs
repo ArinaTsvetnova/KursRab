@@ -29,7 +29,7 @@ namespace KursRab
         public int Price { get; set; }
         public string Description { get; set; }
         public int PepQuantity { get; set; }
-        public Nullable<bool> Status { get; set; }
+        public bool Status { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application> Application { get; set; }

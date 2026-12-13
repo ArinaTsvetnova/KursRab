@@ -63,9 +63,7 @@ namespace KursRab.Pages
             }
             else
             {
-                Button btn = sender as Button;
-                Service ServiceAplic = btn.DataContext as Service;
-                NavigationService.Navigate(new ApplicationPage(ServiceAplic));
+                NavigationService.Navigate(new ApplicationPage(selectService));
             }
         }
         private void Add_Click(object sender, RoutedEventArgs e)

@@ -3,7 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
+using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,7 +16,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using System.Security.Cryptography;
 
 namespace KursRab.Pages
 {
@@ -32,7 +33,7 @@ namespace KursRab.Pages
             string N = name.Text;
             string L = login.Text;
             string P = GetHash(password.Password);
-            PotteryStudioEntities db = new PotteryStudioEntities();
+            PotteryStudioEntities1 db = new PotteryStudioEntities1();
             {
                 var user = db.User.AsNoTracking().FirstOrDefault(u => u.Login == L);
                 if (user != null)
@@ -52,6 +53,11 @@ namespace KursRab.Pages
                 MessageBox.Show("Ваши пароли не совпадают!");
                 return;
             }
+            else if (!IsValidPhoneNumber(phone.Text))
+            {
+                MessageBox.Show("Введите номер телефона в формате +79999999999!");
+                return;
+            }
             else
             {
                 List<User> users = Core.Context.User.ToList();
@@ -61,6 +67,7 @@ namespace KursRab.Pages
                     Login = L,
                     Password = P,
                     IDRole = 3,
+                    Phone = phone.Text
                 };
 
                 Core.Context.User.Add(newUser);
@@ -70,6 +77,7 @@ namespace KursRab.Pages
                 login.Clear();
                 password.Clear();
                 name.Clear();
+                phone.Clear();
                 MessageBox.Show("Пользователь успешно зарегистрирован!");
                 NavigationService.Navigate(new AccPage());
             }  
@@ -81,6 +89,11 @@ namespace KursRab.Pages
                 return
                 string.Concat(hash.ComputeHash(Encoding.UTF8.GetBytes(password)).Select(x => x.ToString("X2")));
             }
+        }
+        private bool IsValidPhoneNumber(string phone)
+        {
+            string pattern = @"^\+7\d{10}$";
+            return Regex.IsMatch(phone, pattern);
         }
     }
 }

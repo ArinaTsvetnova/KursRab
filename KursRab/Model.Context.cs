@@ -13,10 +13,10 @@ namespace KursRab
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class PotteryStudioEntities : DbContext
+    public partial class PotteryStudioEntities1 : DbContext
     {
-        public PotteryStudioEntities()
-            : base("name=PotteryStudioEntities")
+        public PotteryStudioEntities1()
+            : base("name=PotteryStudioEntities1")
         {
         }
     
@@ -28,6 +28,7 @@ namespace KursRab
         public virtual DbSet<Application> Application { get; set; }
         public virtual DbSet<DayTime> DayTime { get; set; }
         public virtual DbSet<Favorites> Favorites { get; set; }
+        public virtual DbSet<Pay> Pay { get; set; }
         public virtual DbSet<Review> Review { get; set; }
         public virtual DbSet<Role> Role { get; set; }
         public virtual DbSet<Service> Service { get; set; }

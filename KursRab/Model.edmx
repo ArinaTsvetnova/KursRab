@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="Хранилище PotteryStudioModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="Хранилище PotteryStudioModel1" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="Application">
           <Key>
             <PropertyRef Name="ID" />
@@ -14,10 +14,10 @@
           <Property Name="IDMaster" Type="int" Nullable="false" />
           <Property Name="Description" Type="nvarchar(max)" />
           <Property Name="PepQuantity" Type="int" Nullable="false" />
-          <Property Name="IDService" Type="int" />
-          <Property Name="Pay" Type="nchar" MaxLength="10" Nullable="false" />
-          <Property Name="IDDayTime" Type="int" />
-          <Property Name="IDStatus" Type="int" />
+          <Property Name="IDService" Type="int" Nullable="false" />
+          <Property Name="IDPay" Type="int" Nullable="false" />
+          <Property Name="IDDayTime" Type="int" Nullable="false" />
+          <Property Name="IDStatus" Type="int" Nullable="false" />
           <Property Name="Data" Type="date" />
         </EntityType>
         <EntityType Name="DayTime">
@@ -35,6 +35,13 @@
           <Property Name="IDUser" Type="int" Nullable="false" />
           <Property Name="IDService" Type="int" Nullable="false" />
         </EntityType>
+        <EntityType Name="Pay">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
         <EntityType Name="Review">
           <Key>
             <PropertyRef Name="ID" />
@@ -43,7 +50,7 @@
           <Property Name="IDUser" Type="int" Nullable="false" />
           <Property Name="IDService" Type="int" Nullable="false" />
           <Property Name="Text" Type="nvarchar(max)" Nullable="false" />
-          <Property Name="Status" Type="bit" />
+          <Property Name="Status" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="Role">
           <Key>
@@ -60,9 +67,9 @@
           <Property Name="Name" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="Image" Type="nvarchar(max)" />
           <Property Name="Price" Type="int" Nullable="false" />
-          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="Description" Type="nvarchar(max)" Nullable="false" />
           <Property Name="PepQuantity" Type="int" Nullable="false" />
-          <Property Name="Status" Type="bit" />
+          <Property Name="Status" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="Status">
           <Key>
@@ -88,9 +95,9 @@
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="Login" Type="nvarchar" MaxLength="255" Nullable="false" />
-          <Property Name="Password" Type="nvarchar(max)" />
+          <Property Name="Password" Type="nvarchar(max)" Nullable="false" />
           <Property Name="IDRole" Type="int" Nullable="false" />
-          <Property Name="Phone" Type="nvarchar(max)" />
+          <Property Name="Phone" Type="nvarchar(max)" Nullable="false" />
         </EntityType>
         <EntityType Name="UserService">
           <Key>
@@ -170,7 +177,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Application_DayTime">
-          <End Role="DayTime" Type="Self.DayTime" Multiplicity="0..1" />
+          <End Role="DayTime" Type="Self.DayTime" Multiplicity="1" />
           <End Role="Application" Type="Self.Application" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="DayTime">
@@ -181,8 +188,20 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Application_Pay">
+          <End Role="Pay" Type="Self.Pay" Multiplicity="1" />
+          <End Role="Application" Type="Self.Application" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pay">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Application">
+              <PropertyRef Name="IDPay" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Application_Service">
-          <End Role="Service" Type="Self.Service" Multiplicity="0..1" />
+          <End Role="Service" Type="Self.Service" Multiplicity="1" />
           <End Role="Application" Type="Self.Application" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Service">
@@ -194,7 +213,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Application_Status">
-          <End Role="Status" Type="Self.Status" Multiplicity="0..1" />
+          <End Role="Status" Type="Self.Status" Multiplicity="1" />
           <End Role="Application" Type="Self.Application" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Status">
@@ -265,10 +284,11 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="Хранилище PotteryStudioModelContainer">
+        <EntityContainer Name="Хранилище PotteryStudioModel1Container">
           <EntitySet Name="Application" EntityType="Self.Application" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DayTime" EntityType="Self.DayTime" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Favorites" EntityType="Self.Favorites" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Pay" EntityType="Self.Pay" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Review" EntityType="Self.Review" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Role" EntityType="Self.Role" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Service" EntityType="Self.Service" Schema="dbo" store:Type="Tables" />
@@ -299,6 +319,10 @@
           </AssociationSet>
           <AssociationSet Name="FK_Application_DayTime" Association="Self.FK_Application_DayTime">
             <End Role="DayTime" EntitySet="DayTime" />
+            <End Role="Application" EntitySet="Application" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Application_Pay" Association="Self.FK_Application_Pay">
+            <End Role="Pay" EntitySet="Pay" />
             <End Role="Application" EntitySet="Application" />
           </AssociationSet>
           <AssociationSet Name="FK_Application_Service" Association="Self.FK_Application_Service">
@@ -334,7 +358,7 @@
     </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
-      <Schema Namespace="PotteryStudioModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+      <Schema Namespace="PotteryStudioModel1" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityType Name="Application">
           <Key>
             <PropertyRef Name="ID" />
@@ -344,14 +368,15 @@
           <Property Name="IDMaster" Type="Int32" Nullable="false" />
           <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="PepQuantity" Type="Int32" Nullable="false" />
-          <Property Name="IDService" Type="Int32" />
-          <Property Name="Pay" Type="String" MaxLength="10" FixedLength="true" Unicode="true" Nullable="false" />
-          <Property Name="IDDayTime" Type="Int32" />
-          <Property Name="IDStatus" Type="Int32" />
+          <Property Name="IDService" Type="Int32" Nullable="false" />
+          <Property Name="IDPay" Type="Int32" Nullable="false" />
+          <Property Name="IDDayTime" Type="Int32" Nullable="false" />
+          <Property Name="IDStatus" Type="Int32" Nullable="false" />
           <Property Name="Data" Type="DateTime" Precision="0" />
           <NavigationProperty Name="User" Relationship="Self.FK__Applicati__IDMas__4AB81AF0" FromRole="Application" ToRole="User" />
           <NavigationProperty Name="User1" Relationship="Self.FK__Applicati__IDUse__49C3F6B7" FromRole="Application" ToRole="User" />
           <NavigationProperty Name="DayTime" Relationship="Self.FK_Application_DayTime" FromRole="Application" ToRole="DayTime" />
+          <NavigationProperty Name="Pay" Relationship="Self.FK_Application_Pay" FromRole="Application" ToRole="Pay" />
           <NavigationProperty Name="Service" Relationship="Self.FK_Application_Service" FromRole="Application" ToRole="Service" />
           <NavigationProperty Name="Status" Relationship="Self.FK_Application_Status" FromRole="Application" ToRole="Status" />
         </EntityType>
@@ -374,6 +399,14 @@
           <NavigationProperty Name="Service" Relationship="Self.FK_Favorites_Service" FromRole="Favorites" ToRole="Service" />
           <NavigationProperty Name="User" Relationship="Self.FK_Favorites_User" FromRole="Favorites" ToRole="User" />
         </EntityType>
+        <EntityType Name="Pay">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Application" Relationship="Self.FK_Application_Pay" FromRole="Pay" ToRole="Application" />
+        </EntityType>
         <EntityType Name="Review">
           <Key>
             <PropertyRef Name="ID" />
@@ -382,7 +415,7 @@
           <Property Name="IDUser" Type="Int32" Nullable="false" />
           <Property Name="IDService" Type="Int32" Nullable="false" />
           <Property Name="Text" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Status" Type="Boolean" />
+          <Property Name="Status" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="Service" Relationship="Self.FK_Review_Service" FromRole="Review" ToRole="Service" />
           <NavigationProperty Name="User" Relationship="Self.FK_Review_User" FromRole="Review" ToRole="User" />
         </EntityType>
@@ -402,9 +435,9 @@
           <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Image" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="Price" Type="Int32" Nullable="false" />
-          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="PepQuantity" Type="Int32" Nullable="false" />
-          <Property Name="Status" Type="Boolean" />
+          <Property Name="Status" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="Application" Relationship="Self.FK_Application_Service" FromRole="Service" ToRole="Application" />
           <NavigationProperty Name="Favorites" Relationship="Self.FK_Favorites_Service" FromRole="Service" ToRole="Favorites" />
           <NavigationProperty Name="Review" Relationship="Self.FK_Review_Service" FromRole="Service" ToRole="Review" />
@@ -435,9 +468,9 @@
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Login" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Password" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="IDRole" Type="Int32" Nullable="false" />
-          <Property Name="Phone" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Phone" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="Application" Relationship="Self.FK__Applicati__IDMas__4AB81AF0" FromRole="User" ToRole="Application" />
           <NavigationProperty Name="Application1" Relationship="Self.FK__Applicati__IDUse__49C3F6B7" FromRole="User" ToRole="Application" />
           <NavigationProperty Name="Favorites" Relationship="Self.FK_Favorites_User" FromRole="User" ToRole="Favorites" />
@@ -490,7 +523,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Application_DayTime">
-          <End Role="DayTime" Type="Self.DayTime" Multiplicity="0..1" />
+          <End Role="DayTime" Type="Self.DayTime" Multiplicity="1" />
           <End Role="Application" Type="Self.Application" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="DayTime">
@@ -501,8 +534,20 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Application_Pay">
+          <End Role="Pay" Type="Self.Pay" Multiplicity="1" />
+          <End Role="Application" Type="Self.Application" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pay">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Application">
+              <PropertyRef Name="IDPay" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Application_Service">
-          <End Role="Service" Type="Self.Service" Multiplicity="0..1" />
+          <End Role="Service" Type="Self.Service" Multiplicity="1" />
           <End Role="Application" Type="Self.Application" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Service">
@@ -514,7 +559,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Application_Status">
-          <End Role="Status" Type="Self.Status" Multiplicity="0..1" />
+          <End Role="Status" Type="Self.Status" Multiplicity="1" />
           <End Role="Application" Type="Self.Application" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Status">
@@ -621,10 +666,11 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="PotteryStudioEntities" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="PotteryStudioEntities1" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Application" EntityType="Self.Application" />
           <EntitySet Name="DayTime" EntityType="Self.DayTime" />
           <EntitySet Name="Favorites" EntityType="Self.Favorites" />
+          <EntitySet Name="Pay" EntityType="Self.Pay" />
           <EntitySet Name="Review" EntityType="Self.Review" />
           <EntitySet Name="Role" EntityType="Self.Role" />
           <EntitySet Name="Service" EntityType="Self.Service" />
@@ -643,6 +689,10 @@
           </AssociationSet>
           <AssociationSet Name="FK_Application_DayTime" Association="Self.FK_Application_DayTime">
             <End Role="DayTime" EntitySet="DayTime" />
+            <End Role="Application" EntitySet="Application" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Application_Pay" Association="Self.FK_Application_Pay">
+            <End Role="Pay" EntitySet="Pay" />
             <End Role="Application" EntitySet="Application" />
           </AssociationSet>
           <AssociationSet Name="FK_Application_Service" Association="Self.FK_Application_Service">
@@ -691,9 +741,9 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище PotteryStudioModelContainer" CdmEntityContainer="PotteryStudioEntities">
+        <EntityContainerMapping StorageEntityContainer="Хранилище PotteryStudioModel1Container" CdmEntityContainer="PotteryStudioEntities1">
           <EntitySetMapping Name="Application">
-            <EntityTypeMapping TypeName="PotteryStudioModel.Application">
+            <EntityTypeMapping TypeName="PotteryStudioModel1.Application">
               <MappingFragment StoreEntitySet="Application">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="IDUser" ColumnName="IDUser" />
@@ -701,7 +751,7 @@
                 <ScalarProperty Name="Description" ColumnName="Description" />
                 <ScalarProperty Name="PepQuantity" ColumnName="PepQuantity" />
                 <ScalarProperty Name="IDService" ColumnName="IDService" />
-                <ScalarProperty Name="Pay" ColumnName="Pay" />
+                <ScalarProperty Name="IDPay" ColumnName="IDPay" />
                 <ScalarProperty Name="IDDayTime" ColumnName="IDDayTime" />
                 <ScalarProperty Name="IDStatus" ColumnName="IDStatus" />
                 <ScalarProperty Name="Data" ColumnName="Data" />
@@ -709,7 +759,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="DayTime">
-            <EntityTypeMapping TypeName="PotteryStudioModel.DayTime">
+            <EntityTypeMapping TypeName="PotteryStudioModel1.DayTime">
               <MappingFragment StoreEntitySet="DayTime">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -717,7 +767,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Favorites">
-            <EntityTypeMapping TypeName="PotteryStudioModel.Favorites">
+            <EntityTypeMapping TypeName="PotteryStudioModel1.Favorites">
               <MappingFragment StoreEntitySet="Favorites">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="IDUser" ColumnName="IDUser" />
@@ -725,8 +775,16 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Pay">
+            <EntityTypeMapping TypeName="PotteryStudioModel1.Pay">
+              <MappingFragment StoreEntitySet="Pay">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Review">
-            <EntityTypeMapping TypeName="PotteryStudioModel.Review">
+            <EntityTypeMapping TypeName="PotteryStudioModel1.Review">
               <MappingFragment StoreEntitySet="Review">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="IDUser" ColumnName="IDUser" />
@@ -737,7 +795,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Role">
-            <EntityTypeMapping TypeName="PotteryStudioModel.Role">
+            <EntityTypeMapping TypeName="PotteryStudioModel1.Role">
               <MappingFragment StoreEntitySet="Role">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -745,7 +803,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Service">
-            <EntityTypeMapping TypeName="PotteryStudioModel.Service">
+            <EntityTypeMapping TypeName="PotteryStudioModel1.Service">
               <MappingFragment StoreEntitySet="Service">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -758,7 +816,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Status">
-            <EntityTypeMapping TypeName="PotteryStudioModel.Status">
+            <EntityTypeMapping TypeName="PotteryStudioModel1.Status">
               <MappingFragment StoreEntitySet="Status">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -766,7 +824,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="sysdiagrams">
-            <EntityTypeMapping TypeName="PotteryStudioModel.sysdiagrams">
+            <EntityTypeMapping TypeName="PotteryStudioModel1.sysdiagrams">
               <MappingFragment StoreEntitySet="sysdiagrams">
                 <ScalarProperty Name="name" ColumnName="name" />
                 <ScalarProperty Name="principal_id" ColumnName="principal_id" />
@@ -777,7 +835,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="User">
-            <EntityTypeMapping TypeName="PotteryStudioModel.User">
+            <EntityTypeMapping TypeName="PotteryStudioModel1.User">
               <MappingFragment StoreEntitySet="User">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -789,7 +847,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="UserService">
-            <EntityTypeMapping TypeName="PotteryStudioModel.UserService">
+            <EntityTypeMapping TypeName="PotteryStudioModel1.UserService">
               <MappingFragment StoreEntitySet="UserService">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="IDUser" ColumnName="IDUser" />
@@ -798,7 +856,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="WorkDay">
-            <EntityTypeMapping TypeName="PotteryStudioModel.WorkDay">
+            <EntityTypeMapping TypeName="PotteryStudioModel1.WorkDay">
               <MappingFragment StoreEntitySet="WorkDay">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="IDUser" ColumnName="IDUser" />

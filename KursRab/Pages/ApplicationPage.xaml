@@ -21,38 +21,39 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Text="Заявка на услугу" FontSize="30" HorizontalAlignment="Center"/>
+        <TextBlock Grid.Row="0" Text="Заявка на услугу" FontSize="20" HorizontalAlignment="Center"/>
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="5">
             <TextBlock Text="Имя: " FontSize="15" VerticalAlignment="Center"/>
-            <TextBox x:Name="name"/>
+            <TextBox x:Name="name" IsReadOnly="True"/>
         </StackPanel>
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="5">
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
             <TextBlock Text="Мастер: " FontSize="15" VerticalAlignment="Center"/>
-            <ComboBox x:Name="master" Width="100" Height="40"/>
+            <ComboBox x:Name="master" Width="100" Height="40" SelectionChanged="master_SelectionChanged"/>
         </StackPanel>
         <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="5">
             <TextBlock Text="Комментарий: " FontSize="15" VerticalAlignment="Center"/>
             <TextBox x:Name="text"/>
         </StackPanel>
-        <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="5">
+        <StackPanel Grid.Row="4" Orientation="Horizontal">
             <TextBlock Text="Количество людей: " FontSize="15" VerticalAlignment="Center"/>
             <TextBox x:Name="pep"/>
         </StackPanel>
         <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="5">
             <TextBlock Text="Услуга: " FontSize="15" VerticalAlignment="Center"/>
-            <TextBox x:Name="service"/>
+            <TextBox x:Name="service" IsReadOnly="True"/>
         </StackPanel>
-        <StackPanel Grid.Row="6" Orientation="Horizontal" Margin="5">
+        <StackPanel Grid.Row="6" Orientation="Horizontal">
             <TextBlock Text="Оплата: " FontSize="15" VerticalAlignment="Center" />
-            <ComboBox x:Name="pay" Width="100" Height="40"/>
+            <ComboBox x:Name="pay" Width="100" Height="40" SelectionChanged="pay_SelectionChanged"/>
         </StackPanel>
         <StackPanel Grid.Row="7" Orientation="Horizontal" Margin="5">
             <TextBlock Text="Время: " FontSize="15" VerticalAlignment="Center"/>
-            <ComboBox x:Name="time" Width="100" Height="40"/>
+            <ComboBox x:Name="time" Width="100" Height="40" SelectionChanged="time_SelectionChanged"/>
         </StackPanel>
-        <StackPanel Grid.Row="8" Orientation="Horizontal" Margin="5">
+        <StackPanel Grid.Row="8" Orientation="Horizontal">
             <TextBlock Text="Дата: " FontSize="15" VerticalAlignment="Center"/>
-            <Calendar />
+            <Calendar x:Name="Calendar" DisplayDateStart="2026-01-01" DisplayDateEnd="2027-12-31"/>
         </StackPanel>
+        <Button Grid.Row="10" x:Name="Save" Content="Отправить" Click="Save_Click"/>
     </Grid>
 </Page>
