@@ -28,7 +28,6 @@ namespace KursRab
         public MainWindow()
         {
             InitializeComponent();
-
         }
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
@@ -36,18 +35,36 @@ namespace KursRab
             this.Title = $"Домик для глины - {page.Title}";
             if (e.Content is Pages.StartPage)
             {
+                if (AppSession.CurrentUser != null)
+                {
+                    Acc.Visibility = Visibility.Visible;
+                    Aft.Visibility = Visibility.Collapsed;
+                }
+                else
+                {
+                    Aft.Visibility = Visibility.Visible;
+                    Acc.Visibility = Visibility.Collapsed;
+                }
                 Main.Visibility = Visibility.Collapsed;
+            }
+            else if (e.Content is Pages.LoginPage)
+            {
+                Aft.Visibility = Visibility.Collapsed;
+                Main.Visibility = Visibility.Visible;
             }
             else
             {
                 Main.Visibility = Visibility.Visible;
-            }
-            if (UserInfo.kupt != null)
-            {
-                Acc.Visibility = Visibility.Visible;
-                Aft.Visibility = Visibility.Collapsed;
-            }
-            else { }
+                if (AppSession.CurrentUser != null)
+                {
+                    Acc.Visibility = Visibility.Visible;
+                    Aft.Visibility = Visibility.Collapsed;
+                }
+                else
+                {
+                    Acc.Visibility = Visibility.Collapsed;
+                }
+            }           
         }
         private void StyleChange_Click(object sender, RoutedEventArgs e)
         {
@@ -61,17 +78,17 @@ namespace KursRab
 
         private void Acc_Click(object sender, RoutedEventArgs e)
         {
-            if (UserInfo.kupt != null)
+            if (AppSession.CurrentUser != null)
             {
-                if (UserInfo.kupt.IDRole == 1)
+                if (AppSession.CurrentUser.IDRole == 1)
                 {
                     MainFrame.Navigate(new AdminPage());
                 }
-                else if (UserInfo.kupt.IDRole == 2)
+                else if (AppSession.CurrentUser.IDRole == 2)
                 {
                     MainFrame.Navigate(new MasterPage());
                 }
-                else if (UserInfo.kupt.IDRole == 3)
+                else if (AppSession.CurrentUser.IDRole == 3)
                 {
                     MainFrame.Navigate(new AccPage());
                 }

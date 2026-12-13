@@ -8,6 +8,6 @@ namespace KursRab.Models
 {
     internal class UserInfo
     {
-        public static User kupt { set; get; }
+        public static User user { set; get; }
     }
 }

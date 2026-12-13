@@ -47,7 +47,7 @@ namespace KursRab.Pages
             if (result == MessageBoxResult.Yes)
             {
                 AppSession.CurrentUser = null;
-                UserInfo.kupt = null;
+                UserInfo.user = null;
                 NavigationService.Navigate(new StartPage());
             }
         }

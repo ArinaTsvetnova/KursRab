@@ -60,7 +60,7 @@ namespace KursRab.Pages
                 Core.Context.User.Add(newUser);
                 Core.Context.SaveChanges();
                 AppSession.CurrentUser = newUser;
-                UserInfo.kupt = newUser;
+                UserInfo.user = newUser;
                 login.Clear();
                 password.Clear();
                 name.Clear();
