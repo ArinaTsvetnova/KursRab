@@ -17,17 +17,18 @@ namespace KursRab
         public int ID { get; set; }
         public int IDUser { get; set; }
         public int IDMaster { get; set; }
-        public int IDWorkDay { get; set; }
         public string Description { get; set; }
-        public bool Status { get; set; }
         public int PepQuantity { get; set; }
         public Nullable<int> IDService { get; set; }
         public string Pay { get; set; }
         public System.DateTime Data { get; set; }
+        public Nullable<int> IDDayTime { get; set; }
+        public Nullable<int> IDStatus { get; set; }
     
         public virtual User User { get; set; }
         public virtual User User1 { get; set; }
-        public virtual WorkDay WorkDay { get; set; }
+        public virtual DayTime DayTime { get; set; }
         public virtual Service Service { get; set; }
+        public virtual Status Status { get; set; }
     }
 }

@@ -28,9 +28,26 @@ namespace KursRab
         public MainWindow()
         {
             InitializeComponent();
+
         }
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
+            if (!(e.Content is Page page)) return;
+            this.Title = $"Домик для глины - {page.Title}";
+            if (e.Content is Pages.StartPage)
+            {
+                Main.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                Main.Visibility = Visibility.Visible;
+            }
+            if (UserInfo.kupt != null)
+            {
+                Acc.Visibility = Visibility.Visible;
+                Aft.Visibility = Visibility.Collapsed;
+            }
+            else { }
         }
         private void StyleChange_Click(object sender, RoutedEventArgs e)
         {
@@ -44,31 +61,31 @@ namespace KursRab
 
         private void Acc_Click(object sender, RoutedEventArgs e)
         {
-            if (AppSession.CurrentUser == null)
+            if (UserInfo.kupt != null)
             {
-                MessageBox.Show("Необходимо войти в аккаунт.");
-                MainFrame.Navigate(new LoginPage());
-            }
-            else
-            {
-                if (AppSession.CurrentUser.IDRole == 3)
-                {
-                    MainFrame.Navigate(new AccPage());
-                }
-                if (AppSession.CurrentUser.IDRole == 1)
+                if (UserInfo.kupt.IDRole == 1)
                 {
                     MainFrame.Navigate(new AdminPage());
                 }
-                if (AppSession.CurrentUser.IDRole == 2)
+                else if (UserInfo.kupt.IDRole == 2)
                 {
                     MainFrame.Navigate(new MasterPage());
                 }
-            }
+                else if (UserInfo.kupt.IDRole == 3)
+                {
+                    MainFrame.Navigate(new AccPage());
+                }
+            }     
         }
 
         private void Main_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new StartPage());
+        }
+
+        private void Aft_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new LoginPage());
         }
     }
 }

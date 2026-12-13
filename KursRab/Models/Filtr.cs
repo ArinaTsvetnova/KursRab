@@ -6,8 +6,9 @@ using System.Threading.Tasks;
 
 namespace KursRab.Models
 {
-    internal class Sortir
+    internal class Filtr
     {
         public string Name { get; set; }
     }
 }
+

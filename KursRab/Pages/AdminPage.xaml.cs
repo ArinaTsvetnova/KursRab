@@ -130,29 +130,29 @@ namespace KursRab.Pages
 
         private void StatChange_Click(object sender, RoutedEventArgs e)
         {
-            Button button = sender as Button;
+        //    Button button = sender as Button;
 
-            var applic = button.DataContext as Application;
+        //    var applic = button.DataContext as Application;
 
-            if (applic != null)
-            {
-                int userId = applic.ID;
-            }
-            var application = Core.Context.Application.FirstOrDefault(a => a.ID == applic.ID);
-            if (application != null && application.Status == true)
-            {
-                application.Status = false;
-                MessageBox.Show("Статус изменён!");
-                Core.Context.SaveChanges();
-                Load();
-            }
-            else if (application != null && application.Status == true)
-            {
-                application.Status = true;
-                MessageBox.Show("Статус изменён!");
-                Core.Context.SaveChanges();
-                Load();
-            }
+        //    if (applic != null)
+        //    {
+        //        int userId = applic.ID;
+        //    }
+        //    var application = Core.Context.Application.FirstOrDefault(a => a.ID == applic.ID);
+        //    if (application != null && application.Status == true)
+        //    {
+        //        application.Status = false;
+        //        MessageBox.Show("Статус изменён!");
+        //        Core.Context.SaveChanges();
+        //        Load();
+        //    }
+        //    else if (application != null && application.Status == true)
+        //    {
+        //        application.Status = true;
+        //        MessageBox.Show("Статус изменён!");
+        //        Core.Context.SaveChanges();
+        //        Load();
+        //    }
         }
 
         private void Otchot_Click(object sender, RoutedEventArgs e)

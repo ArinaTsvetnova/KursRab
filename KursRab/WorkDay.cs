@@ -14,20 +14,11 @@ namespace KursRab
     
     public partial class WorkDay
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public WorkDay()
-        {
-            this.Application = new HashSet<Application>();
-        }
-    
         public int ID { get; set; }
         public int IDUser { get; set; }
-        public int IDWeekday { get; set; }
+        public Nullable<System.DateTime> Data { get; set; }
         public int IDDayTime { get; set; }
     
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Application> Application { get; set; }
         public virtual DayTime DayTime { get; set; }
-        public virtual Weekday Weekday { get; set; }
     }
 }

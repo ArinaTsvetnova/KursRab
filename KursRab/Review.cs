@@ -18,7 +18,7 @@ namespace KursRab
         public int IDUser { get; set; }
         public int IDMaster { get; set; }
         public string Text { get; set; }
-        public double Rating { get; set; }
+        public Nullable<bool> Status { get; set; }
     
         public virtual User User { get; set; }
         public virtual User User1 { get; set; }

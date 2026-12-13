@@ -27,37 +27,123 @@ namespace KursRab.Pages
 
         public StartPage()
         {
-            
             InitializeComponent();
             service = Core.Context.Service.ToList();
             user = Core.Context.User.ToList();
             uservices = Core.Context.UserService.ToList();
 
             LbServices.ItemsSource = service;
-            List<Sortir> sort = new List<Sortir>()
+            List<Ssort> sort = new List<Ssort>()
             {
-                new Sortir
+                new Ssort
+                {
+                    Name = "Все услуги",
+                },
+                new Ssort
                 {
                     Name = "По названию (А-Я)",
                 },
-                new Sortir
+                 new Ssort
+                {
+                    Name = "По цене(от мен. к бол.)",
+                },
+                new Ssort
                 {
                     Name = "По количеству людей(от бол. к мен.)",
                 },
-                new Sortir
+                new Ssort
                 {
-                    Name = "-",
+                    Name = "По количеству людей(от мен. к бол.)",
                 }
             };
             CbSort.ItemsSource = sort;
             CbSort.DisplayMemberPath = "Name";
-            CbSort.SelectedIndex = 2;
+            CbSort.SelectedIndex = 0;
 
-            CbFilter.ItemsSource = user.Where(e => e.IDRole == 2);
+            List<Filtr> filtr = new List<Filtr>()
+            {
+                new Filtr
+                {
+                    Name = "Все мастера",
+                },
+                new Filtr
+                {
+                    Name = "Анна",
+                },
+                new Filtr
+                {
+                    Name = "Яна",
+                },
+                new Filtr
+                {
+                    Name = "Милена",
+                }
+            };
+            CbFilter.ItemsSource = filtr;
             CbFilter.DisplayMemberPath = "Name";
-            CbFilter.SelectedIndex = 11;
+            CbFilter.SelectedIndex = 0;
+            Load();
         }
-        private void BtnSearch_Click(object sender, RoutedEventArgs e)
+        private void CbSort_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (CbSort.SelectedIndex == 0)
+            {
+                LbServices.ItemsSource = null;
+                LbServices.ItemsSource = service;
+            }
+            else if (CbSort.SelectedIndex == 1)
+            {
+                LbServices.ItemsSource = null;
+                LbServices.ItemsSource = service.OrderBy(f => f.Name).ToList();
+            }
+            else if (CbSort.SelectedIndex == 2)
+            {
+                LbServices.ItemsSource = null;
+                LbServices.ItemsSource = service.OrderBy(r => r.Price).ToList();
+            }
+            else if (CbSort.SelectedIndex == 3)
+            {
+                LbServices.ItemsSource = null;
+                LbServices.ItemsSource = service.OrderByDescending(r => r.PepQuantity).ToList();
+            }
+            else if (CbSort.SelectedIndex == 4)
+            {
+                LbServices.ItemsSource = null;
+                LbServices.ItemsSource = service.OrderBy(r => r.PepQuantity).ToList();
+            }
+            else
+            { }
+        }
+        private void CbGenreFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (CbFilter.SelectedIndex == 0)
+            {
+                LbServices.ItemsSource = null;
+                LbServices.ItemsSource = service;
+            }
+            else if (CbFilter.SelectedIndex == 1)
+            {
+                LbServices.ItemsSource = null;
+                LbServices.ItemsSource = service.Where(b => b.UserService.Any(bg => bg.IDUser == 15)).ToList();
+            }
+            else if (CbFilter.SelectedIndex == 2)
+            {
+                LbServices.ItemsSource = null;
+                LbServices.ItemsSource = service.Where(b => b.UserService.Any(bg => bg.IDUser == 16)).ToList();
+            }
+            else if (CbFilter.SelectedIndex == 3)
+            {
+                LbServices.ItemsSource = null;
+                LbServices.ItemsSource = service.Where(b => b.UserService.Any(bg => bg.IDUser == 17)).ToList();
+            }
+        }
+
+        private void ServiceCard_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new ServiceCardPage());
+        }
+
+        private void Search_TextChanged(object sender, TextChangedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(Search.Text))
             {
@@ -65,41 +151,13 @@ namespace KursRab.Pages
             }
             else
             {
-                LbServices.ItemsSource = service.Where(f => f.Name.Contains(Search.Text)).ToList();
+                LbServices.ItemsSource = service.Where(f => f.Name.ToLower().Contains(Search.Text.ToLower())).ToList();
             }
         }
-        private void CbSort_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (CbSort.SelectedIndex == 0)
-            {
-                LbServices.ItemsSource = null;
-                LbServices.ItemsSource = service.OrderBy(f => f.Name).ToList();
-            }
-            else if (CbSort.SelectedIndex == 1)
-            {
-                LbServices.ItemsSource = null;
-                LbServices.ItemsSource = service.OrderByDescending(r => r.PepQuantity).ToList();
-            }
-            else
-            { }
-        }
-        private void CbGenreFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        public void Load()
         {
             LbServices.ItemsSource = null;
-            var selectedMaster = CbFilter.SelectedItem as User;
-            var filteredSrvice = service.Where(b => b.UserService.Any(bg => bg.IDUser == selectedMaster.ID)).ToList();
-            if (CbFilter.SelectedIndex == 26)
-            {
-                LbServices.ItemsSource = Core.Context.Service;
-            }
-            else { LbServices.ItemsSource = filteredSrvice; }
-        }
-
-        private void ServiceCard_Click(object sender, RoutedEventArgs e)
-        {
-            if (AppSession.CurrentUser == null)
-            { MessageBox.Show("Войдите в аккаунт или зарегистрируйтесь!"); }
-            else { NavigationService.Navigate(new ServiceCardPage());}
+            LbServices.ItemsSource = service;
         }
     }
 }
