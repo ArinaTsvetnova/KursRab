@@ -36,10 +36,12 @@ namespace KursRab.Pages
             Master.ItemsSource = null;
             Aplic.ItemsSource = null;
             work.ItemsSource = null;
+            Serv.ItemsSource = null;
             Client.ItemsSource = Core.Context.User.Where(u => u.IDRole == 3).ToList();
             Master.ItemsSource = Core.Context.User.Where(u => u.IDRole == 2).ToList();
             Aplic.ItemsSource = Core.Context.Application.OrderBy(r => r.Data).ToList();
             work.ItemsSource = Core.Context.WorkDay.OrderBy(r => r.Data).ToList();
+            Serv.ItemsSource = Core.Context.Service.ToList();
         }
 
         private void Exit_Click(object sender, RoutedEventArgs e)
@@ -272,6 +274,48 @@ namespace KursRab.Pages
                 MessageBox.Show("Книга недоступна, попробуйте зайти позднее");
             }
             NavigationService.Navigate(new MasterRedactPage(selectUser));
+        }
+
+        private void NewServ_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new ServicePage());
+        }
+
+        private void Red_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void Del_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBoxResult result = MessageBox.Show("Вы уверены, что хотите удалить эту услугу?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                Button button = sender as Button;
+                var ser = button.DataContext as Service;
+
+                var applications = Core.Context.Application.Where(a => a.IDService == ser.ID).ToList();
+                Core.Context.Application.RemoveRange(applications);
+
+                var reviews = Core.Context.Review.Where(a => a.IDService == ser.ID).ToList();
+                Core.Context.Review.RemoveRange(reviews);
+
+                var usservic = Core.Context.UserService.Where(a => a.IDService == ser.ID).ToList();
+                Core.Context.UserService.RemoveRange(usservic);
+
+                var fav = Core.Context.Favorites.Where(a => a.IDService == ser.ID).ToList();
+                Core.Context.Favorites.RemoveRange(fav);
+
+                var serv = Core.Context.Service.Find(ser.ID);
+                if (serv != null)
+                {
+                    Core.Context.Service.Remove(serv);
+                }
+                Core.Context.SaveChanges();
+                Load();
+                MessageBox.Show("Услуга успешно удалена!");
+            }
         }
     }
 }
