@@ -110,9 +110,6 @@ namespace KursRab.Pages
                 var applications = Core.Context.Application.Where(a => a.IDMaster == masterr.ID).ToList();
                 Core.Context.Application.RemoveRange(applications);
 
-                //var reviews = Core.Context.Review.Where(a => a.IDService == Service.ID).ToList();
-                //Core.Context.Review.RemoveRange(reviews);
-
                 var userr = Core.Context.User.Where(a => a.ID == masterr.ID).ToList();
                 Core.Context.User.RemoveRange(userr);
 
@@ -275,6 +272,17 @@ namespace KursRab.Pages
                 MessageBox.Show("Книга недоступна, попробуйте зайти позднее");
             }
             NavigationService.Navigate(new ClientRedactPage(selectUser));
+        }
+
+        private void RedactM_Click(object sender, RoutedEventArgs e)
+        {
+            Button btn = sender as Button;
+            User selectUser = btn.DataContext as User;
+            if (selectUser == null)
+            {
+                MessageBox.Show("Книга недоступна, попробуйте зайти позднее");
+            }
+            NavigationService.Navigate(new MasterRedactPage(selectUser));
         }
     }
 }
