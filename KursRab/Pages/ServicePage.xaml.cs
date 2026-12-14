@@ -50,9 +50,18 @@ namespace KursRab.Pages
                     Core.Context.SaveChanges();
                     MessageBox.Show($"Новая услуга создана!");
                     NavigationService.Navigate(new AdminPage());
+
+                    UserService usser = new UserService
+                    {
+                        IDUser = 17,
+                        IDService = ser.ID
+                    };
+                    Core.Context.UserService.Add(usser);
+                    Core.Context.SaveChanges();
                 }
             }
             else { MessageBox.Show($"Все поля должны быть заполнены!"); }
+            
         }
     }
 }

@@ -111,7 +111,20 @@
                     </ListBox>
                 </TabItem>
                 <TabItem Name="rew" Header="Отчёты" FontSize="15" Height="40" Width="110">
-                    <Button x:Name ="Otchot" Content="Отчёт" Width="100" Height="40" Margin="5" HorizontalAlignment="Center" Click="Otchot_Click"/>
+                    <StackPanel>
+                        <TextBlock Text="Отчёт по всем клиентам"/>
+                        <Button x:Name ="Otchot" Content="Составить" Width="100" Height="40" Margin="5" HorizontalAlignment="Center" Click="Otchot_Click"/>
+                        <TextBlock Text="Отчёт по прибыли за текущий месяц"/>
+                        <Button x:Name ="Ot" Content="Составить" Width="100" Height="40" Margin="5" HorizontalAlignment="Center" Click="Ot_Click"/>
+                        <TextBlock Text="Отчёт по прибыли за текущую неделю"/>
+                        <Button x:Name ="Otch" Content="Составить" Width="100" Height="40" Margin="5" HorizontalAlignment="Center" Click="Otch_Click"/>
+                        <TextBlock Text="Отчёт по прибыли по конкретному мастеру за текущий месяц:"/>
+                        <StackPanel Grid.Row="2" Orientation="Horizontal">
+                            <TextBlock Text="Мастер: " FontSize="15" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="mast" Width="100" Height="40" SelectionChanged="master_SelectionChanged"/>
+                        </StackPanel>
+                        <Button x:Name ="Otcho" Content="Составить" Width="100" Height="40" Margin="5" HorizontalAlignment="Center" Click="GenerateMasterReport_Click"/>
+                    </StackPanel>
                 </TabItem>
             </TabControl>
         </StackPanel>

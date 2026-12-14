@@ -91,6 +91,7 @@
     <Compile Include="Models\AppSession.cs" />
     <Compile Include="Models\Filtr.cs" />
     <Compile Include="Models\Ssort.cs" />
+    <Compile Include="Models\Stat.cs" />
     <Compile Include="Models\UserInfo.cs" />
     <Compile Include="Pages\AccPage.xaml.cs">
       <DependentUpon>AccPage.xaml</DependentUpon>
@@ -130,6 +131,9 @@
     </Compile>
     <Compile Include="Pages\ServicePage.xaml.cs">
       <DependentUpon>ServicePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ServiceRedactPage.xaml.cs">
+      <DependentUpon>ServiceRedactPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\StartPage.xaml.cs">
       <DependentUpon>StartPage.xaml</DependentUpon>
@@ -230,6 +234,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Pages\ServicePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\ServiceRedactPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
