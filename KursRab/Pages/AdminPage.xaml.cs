@@ -35,9 +35,11 @@ namespace KursRab.Pages
             Client.ItemsSource = null;
             Master.ItemsSource = null;
             Aplic.ItemsSource = null;
+            work.ItemsSource = null;
             Client.ItemsSource = Core.Context.User.Where(u => u.IDRole == 3).ToList();
             Master.ItemsSource = Core.Context.User.Where(u => u.IDRole == 2).ToList();
-            Aplic.ItemsSource = Core.Context.Application.ToList();
+            Aplic.ItemsSource = Core.Context.Application.OrderBy(r => r.Data).ToList();
+            work.ItemsSource = Core.Context.WorkDay.OrderBy(r => r.Data).ToList();
         }
 
         private void Exit_Click(object sender, RoutedEventArgs e)
@@ -127,29 +129,16 @@ namespace KursRab.Pages
 
         private void StatChange_Click(object sender, RoutedEventArgs e)
         {
-        //    Button button = sender as Button;
-
-        //    var applic = button.DataContext as Application;
-
-        //    if (applic != null)
-        //    {
-        //        int userId = applic.ID;
-        //    }
-        //    var application = Core.Context.Application.FirstOrDefault(a => a.ID == applic.ID);
-        //    if (application != null && application.Status == true)
-        //    {
-        //        application.Status = false;
-        //        MessageBox.Show("Статус изменён!");
-        //        Core.Context.SaveChanges();
-        //        Load();
-        //    }
-        //    else if (application != null && application.Status == true)
-        //    {
-        //        application.Status = true;
-        //        MessageBox.Show("Статус изменён!");
-        //        Core.Context.SaveChanges();
-        //        Load();
-        //    }
+            Button btn = sender as Button;
+            Application selectAplic = btn.DataContext as Application;
+            if (selectAplic == null)
+            {
+                MessageBox.Show("Заявка недоступна, попробуйте зайти позднее");
+            }
+            else
+            {
+                NavigationService.Navigate(new AplicChangePage(selectAplic));
+            }
         }
 
         private void Otchot_Click(object sender, RoutedEventArgs e)

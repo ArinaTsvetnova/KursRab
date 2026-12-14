@@ -32,7 +32,7 @@
                     </ListBox>
                 </TabItem>
                 <TabItem Name="master" Header="Мастера" FontSize="15" Height="40" Width="110">
-                    <ListBox x:Name="Master" Width="750" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="4" d:ItemsSource="{d:SampleData ItemCount=5}">
+                    <ListBox x:Name="Master" Height="440" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" d:ItemsSource="{d:SampleData ItemCount=5}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Width="800">
@@ -49,15 +49,36 @@
                         </ListBox.ItemsPanel>
                     </ListBox>
                 </TabItem>
+                <TabItem Name="rasp" Header="Расписание" FontSize="15" Height="40" Width="100">
+                    <ListBox x:Name="work" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" d:ItemsSource="{d:SampleData ItemCount=5}">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal" ItemWidth="200" ItemHeight="150"/>
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="5">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding User.Name}" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding Data, StringFormat='dd.MM'}" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding DayTime.Name, StringFormat='HH:mm'}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                </TabItem>
                 <TabItem Name="applic" Header="Заявки" FontSize="15" Height="40" Width="110">
-                    <ListBox x:Name="Aplic" Width="750" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="4" d:ItemsSource="{d:SampleData ItemCount=5}">
+                    <ListBox x:Name="Aplic" Height="440" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="4" d:ItemsSource="{d:SampleData ItemCount=5}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Width="800">
-                                    <TextBlock Text="{Binding Name}" Margin="5"/>
+                                    <TextBlock Text="{Binding Service.Name}" Margin="5"/>
                                     <TextBlock Text="{Binding User.Name}" Margin="5"/>
-                                    <TextBlock Text="{Binding Status}" Margin="5"/>
-                                    <Button x:Name ="StatChange" Content="Смена статуса" Width="110" Height="40" Margin="5" HorizontalAlignment="Left" Click="StatChange_Click"/>
+                                    <TextBlock Text="{Binding Status.Name}" Margin="5"/>
+                                    <Button x:Name ="StatChange" Content="Редактировать" Width="120" Height="40" Margin="5" HorizontalAlignment="Left" Click="StatChange_Click"/>
                                 </StackPanel>
                             </DataTemplate>
                         </ListBox.ItemTemplate>

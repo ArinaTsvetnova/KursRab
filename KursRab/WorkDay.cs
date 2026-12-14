@@ -20,5 +20,6 @@ namespace KursRab
         public int IDDayTime { get; set; }
     
         public virtual DayTime DayTime { get; set; }
+        public virtual User User { get; set; }
     }
 }

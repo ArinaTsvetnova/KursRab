@@ -31,6 +31,7 @@
         <AssociationConnector Association="PotteryStudioModel1.FK__User__IDRole__4BAC3F29" ManuallyRouted="false" />
         <AssociationConnector Association="PotteryStudioModel1.FK__UserServi__IDSer__4CA06362" ManuallyRouted="false" />
         <AssociationConnector Association="PotteryStudioModel1.FK__UserServi__IDUse__46E78A0C" ManuallyRouted="false" />
+        <AssociationConnector Association="PotteryStudioModel1.FK_WorkDay_User" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

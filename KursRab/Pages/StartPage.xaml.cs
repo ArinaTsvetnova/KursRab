@@ -28,7 +28,11 @@ namespace KursRab.Pages
         public StartPage()
         {
             InitializeComponent();
-            service = Core.Context.Service.ToList();
+            service = Core.Context.Service.Where(s => s.Status == true).ToList();
+            if (AppSession.CurrentUser != null && AppSession.CurrentUser.IDRole == 1)
+            {
+                service = Core.Context.Service.ToList();
+            }
             user = Core.Context.User.ToList();
             uservices = Core.Context.UserService.ToList();
 

@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="Хранилище PotteryStudioModel1" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="Хранилище PotteryStudioModel1" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="Application">
           <Key>
             <PropertyRef Name="ID" />
@@ -284,6 +284,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_WorkDay_User">
+          <End Role="User" Type="Self.User" Multiplicity="1" />
+          <End Role="WorkDay" Type="Self.WorkDay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WorkDay">
+              <PropertyRef Name="IDUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="Хранилище PotteryStudioModel1Container">
           <EntitySet Name="Application" EntityType="Self.Application" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DayTime" EntityType="Self.DayTime" Schema="dbo" store:Type="Tables" />
@@ -353,9 +365,12 @@
             <End Role="DayTime" EntitySet="DayTime" />
             <End Role="WorkDay" EntitySet="WorkDay" />
           </AssociationSet>
+          <AssociationSet Name="FK_WorkDay_User" Association="Self.FK_WorkDay_User">
+            <End Role="User" EntitySet="User" />
+            <End Role="WorkDay" EntitySet="WorkDay" />
+          </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="PotteryStudioModel1" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -477,6 +492,7 @@
           <NavigationProperty Name="Review" Relationship="Self.FK_Review_User" FromRole="User" ToRole="Review" />
           <NavigationProperty Name="Role" Relationship="Self.FK__User__IDRole__4BAC3F29" FromRole="User" ToRole="Role" />
           <NavigationProperty Name="UserService" Relationship="Self.FK__UserServi__IDUse__46E78A0C" FromRole="User" ToRole="UserService" />
+          <NavigationProperty Name="WorkDay" Relationship="PotteryStudioModel1.FK_WorkDay_User" FromRole="User" ToRole="WorkDay" />
         </EntityType>
         <EntityType Name="UserService">
           <Key>
@@ -497,6 +513,7 @@
           <Property Name="Data" Type="DateTime" Precision="0" />
           <Property Name="IDDayTime" Type="Int32" Nullable="false" />
           <NavigationProperty Name="DayTime" Relationship="Self.FK_WorkDay_DayTime" FromRole="WorkDay" ToRole="DayTime" />
+          <NavigationProperty Name="User" Relationship="PotteryStudioModel1.FK_WorkDay_User" FromRole="WorkDay" ToRole="User" />
         </EntityType>
         <Association Name="FK__Applicati__IDMas__4AB81AF0">
           <End Role="User" Type="Self.User" Multiplicity="1" />
@@ -735,7 +752,23 @@
             <End Role="User" EntitySet="User" />
             <End Role="UserService" EntitySet="UserService" />
           </AssociationSet>
+          <AssociationSet Name="FK_WorkDay_User" Association="PotteryStudioModel1.FK_WorkDay_User">
+            <End Role="User" EntitySet="User" />
+            <End Role="WorkDay" EntitySet="WorkDay" />
+          </AssociationSet>
         </EntityContainer>
+        <Association Name="FK_WorkDay_User">
+          <End Type="PotteryStudioModel1.User" Role="User" Multiplicity="1" />
+          <End Type="PotteryStudioModel1.WorkDay" Role="WorkDay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WorkDay">
+              <PropertyRef Name="IDUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->

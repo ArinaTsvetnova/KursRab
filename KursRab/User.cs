@@ -22,6 +22,7 @@ namespace KursRab
             this.Favorites = new HashSet<Favorites>();
             this.Review = new HashSet<Review>();
             this.UserService = new HashSet<UserService>();
+            this.WorkDay = new HashSet<WorkDay>();
         }
     
         public int ID { get; set; }
@@ -42,5 +43,7 @@ namespace KursRab
         public virtual Role Role { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserService> UserService { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<WorkDay> WorkDay { get; set; }
     }
 }

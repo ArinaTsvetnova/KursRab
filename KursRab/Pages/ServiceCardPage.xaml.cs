@@ -1,4 +1,5 @@
 ﻿using KursRab.Models;
+//using Microsoft.Office.Interop.Word;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,6 +15,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using static System.Net.Mime.MediaTypeNames;
+using WPFPage = System.Windows.Controls;
+using OfficePage = Microsoft.Office.Interop.Word;
 
 namespace KursRab.Pages
 {
@@ -28,6 +31,16 @@ namespace KursRab.Pages
         public ServiceCardPage(Service c)
         {
             InitializeComponent();
+            if (AppSession.CurrentUser != null && AppSession.CurrentUser.IDRole == 1)
+            {
+                Review.Visibility = Visibility.Hidden;
+                Review2.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                Review.Visibility = Visibility.Visible;
+                Review2.Visibility = Visibility.Hidden;
+            }
             selectService = c;
             service = c;
             name.Text = selectService.Name;
@@ -43,7 +56,8 @@ namespace KursRab.Pages
             {
                 Unblock.Visibility = Visibility.Visible;
             }
-            Review.ItemsSource = reviews.Where(r => r.IDService == selectService.ID);
+            Review.ItemsSource = reviews.Where(r => r.IDService == selectService.ID && r.Status == true);
+            Review2.ItemsSource = reviews.Where(r => r.IDService == selectService.ID);
         }
         private void Block_Click(object sender, RoutedEventArgs e)
         {
@@ -83,6 +97,36 @@ namespace KursRab.Pages
                 Core.Context.SaveChanges();
                 MessageBox.Show("Услуга добавлена в избранное!♥");
             }           
+        }
+
+        private void bblock_Click(object sender, RoutedEventArgs e)
+        {
+            Button btn = sender as Button;
+            Review selectRev = btn.DataContext as Review;
+            if (selectRev.Status == true)
+            {
+                selectRev.Status = false;
+                Core.Context.SaveChanges();
+            }
+            else
+            {
+                MessageBox.Show("Отзыв уже заблокирован!");
+            }
+        }
+
+        private void uunblock_Click(object sender, RoutedEventArgs e)
+        {
+            Button btn = sender as Button;
+            Review selectRev = btn.DataContext as Review;
+            if (selectRev.Status == false)
+            {
+                selectRev.Status = true;
+                Core.Context.SaveChanges();
+            }
+            else
+            {
+                MessageBox.Show("Отзыв уже разблокирован!");
+            }
         }
     }
 }
