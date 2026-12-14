@@ -29,7 +29,7 @@
             <Button x:Name="Block" Content="Заблокировать" Visibility="Collapsed" Click="Block_Click" Margin="5"/>
             <Button x:Name="Unblock" Content="Разблокировать" Visibility="Collapsed" Click="Unblock_Click"  Margin="5"/>
         </StackPanel>
-        <ListBox x:Name="Review" Width="800" Height="23300" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="4" d:ItemsSource="{d:SampleData ItemCount=5}">
+        <ListBox x:Name="Review" Width="800" Height="140" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="4" d:ItemsSource="{d:SampleData ItemCount=5}">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Width="800">
