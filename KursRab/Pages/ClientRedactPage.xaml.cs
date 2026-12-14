@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -22,47 +23,115 @@ namespace KursRab.Pages
     public partial class ClientRedactPage : Page
     {
         public User userss { get; set; }
+        public User us { get; set; }
         private User selectUser;
+        public int idrole;
         public ClientRedactPage(User b)
         {
             InitializeComponent();
-            selectUser = b;
-            userss = b;
-            this.DataContext = this;
-            privet.Text = $"Пользователь: {b.Name}";
-            namee.Text = b.Name;
-            loginn.Text = b.Login;
-            rolee.Text = b.IDRole.ToString();
+            if (AppSession.CurrentUser.IDRole == 3)
+            {
+                ToAdmin.Visibility = Visibility.Collapsed;
+                privet.Text = $"Пользователь: {AppSession.CurrentUser.Name}";
+                name.Text = AppSession.CurrentUser.Name;
+                login.Text = AppSession.CurrentUser.Login;
+                phone.Text = AppSession.CurrentUser.Phone;
+                List<Role> r = Core.Context.Role.ToList();
+                role.ItemsSource = r;
+                role.DisplayMemberPath = "Name";
+                role.SelectedIndex = 2;
+                us = Core.Context.User.FirstOrDefault(u => u.ID == AppSession.CurrentUser.ID);
+                userss = Core.Context.User.FirstOrDefault(u => u.ID == AppSession.CurrentUser.ID);
+            }
+            else if (AppSession.CurrentUser.IDRole == 1)
+            {
+                ToAdmin.Visibility = Visibility.Visible;
+                selectUser = b;
+                userss = b;
+                this.DataContext = this;
+                privet.Text = $"Пользователь: {b.Name}";
+                name.Text = b.Name;
+                login.Text = b.Login;
+                phone.Text = b.Phone;
+                List<Role> r = Core.Context.Role.ToList();
+                role.ItemsSource = r;
+                role.DisplayMemberPath = "Name";
+                role.SelectedIndex = 2;
+                us = b;
+            } 
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            if (namee.Text != userss.Name)
+            var user = Core.Context.User.AsNoTracking().FirstOrDefault(u => u.Login == login.Text);
+            var phon = Core.Context.User.AsNoTracking().FirstOrDefault(u => u.Phone == phone.Text);
+            if (name.Text != userss.Name || name.Text != us.Name)
             {
-                userss.Name = namee.Text;
+                userss.Name = name.Text;
+                us.Name = name.Text;
+                Core.Context.SaveChanges();
+            }           
+            else if (login.Text != userss.Login || login.Text != us.Login)
+            {
+                if (user != null)
+                {
+                    MessageBox.Show("Пользователь с таким логином уже существует!");
+                    return;
+                }
+                else
+                {  
+                    userss.Login = login.Text;
+                    us.Login = login.Text;
+                    Core.Context.SaveChanges();
+                }
+            }
+            else if (idrole != userss.IDRole)
+            {
+                userss.IDRole = idrole;
                 Core.Context.SaveChanges();
             }
-            var user = Core.Context.User.AsNoTracking().FirstOrDefault(u => u.Login == loginn.Text);
-            if (user == null)
+            else if (phone.Text != userss.Phone || phone.Text != us.Phone)
             {
-                if (loginn.Text != userss.Login && user != null)
+                if (phon != null)
                 {
-                    userss.Login = loginn.Text;
+                    MessageBox.Show("Пользователь с таким номером телефона уже существует!");
+                    return;
+                }
+                else if (!IsValidPhoneNumber(phone.Text))
+                {
+                    MessageBox.Show("Введите номер телефона в формате +79999999999!");
+                    return;
+                }
+                else
+                {
+                    userss.Phone = phone.Text;
+                    us.Phone = phone.Text;
                     Core.Context.SaveChanges();
                 }
             }
             else
             {
-                MessageBox.Show("Пользователь с таким логином уже существует!");
-                return;
+                MessageBox.Show("Изменения сохранениы!");
+                if (AppSession.CurrentUser.IDRole == 3)
+                {
+                    NavigationService.Navigate(new AccPage());
+                }
+                else if (AppSession.CurrentUser.IDRole == 1)
+                {
+                    NavigationService.Navigate(new AdminPage());
+                }
             }
-            if (Convert.ToInt32(rolee.Text) != userss.IDRole)
-            {
-                userss.IDRole = Convert.ToInt32(rolee.Text);
-                Core.Context.SaveChanges();
-            }
-            MessageBox.Show("Пользователь изменен!");
-            NavigationService.Navigate(new AdminPage());
+        }
+
+        private void role_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var selectRole = role.SelectedItem as Role;
+            idrole = selectRole.ID;
+        }
+        private bool IsValidPhoneNumber(string phone)
+        {
+            string pattern = @"^\+7\d{10}$";
+            return Regex.IsMatch(phone, pattern);
         }
     }
 }

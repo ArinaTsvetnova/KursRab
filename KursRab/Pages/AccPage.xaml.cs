@@ -23,11 +23,14 @@ namespace KursRab.Pages
     /// </summary>
     public partial class AccPage : Page
     {
+        public int idd = AppSession.CurrentUser.ID;
         public AccPage()
         {
             InitializeComponent();
+            fio.Text = AppSession.CurrentUser.Name;
             name.Text = AppSession.CurrentUser.Name;
             login.Text = AppSession.CurrentUser.Login;
+            phone.Text = AppSession.CurrentUser.Phone;
             Load();
         }
         private void Load()
@@ -36,6 +39,8 @@ namespace KursRab.Pages
             Aplic.ItemsSource = null;
             Rewie.ItemsSource = Core.Context.Review.Where(r => r.IDUser == AppSession.CurrentUser.ID).ToList();
             Aplic.ItemsSource = Core.Context.Application.Where(r => r.IDUser == AppSession.CurrentUser.ID).ToList();
+            AppSession.CurrentUser = null;
+            AppSession.CurrentUser = Core.Context.User.FirstOrDefault(u => u.ID == idd);
         }
 
         private void Exit_Click(object sender, RoutedEventArgs e)
@@ -48,6 +53,13 @@ namespace KursRab.Pages
                 UserInfo.user = null;
                 NavigationService.Navigate(new StartPage());
             }
+        }
+
+        private void Change_Click(object sender, RoutedEventArgs e)
+        {
+            Button btn = sender as Button;
+            User selectUser = btn.DataContext as User;
+            NavigationService.Navigate(new ClientRedactPage(selectUser));
         }
     }
 }

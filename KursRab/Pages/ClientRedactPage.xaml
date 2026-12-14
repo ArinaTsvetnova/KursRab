@@ -11,13 +11,23 @@
     <Grid>
         <StackPanel>
             <TextBlock x:Name="privet" Margin="5" HorizontalAlignment="Center" FontSize="30"/>
-            <TextBlock x:Name="name" Text="Имя пользователя:" Margin="5"/>
-            <TextBox x:Name="namee" Margin="5"/>
-            <TextBlock x:Name="login" Text="Логин пользователя:" Margin="5"/>
-            <TextBox x:Name="loginn" Margin="5"/>
-            <TextBlock x:Name="role" Text="Роль:" Margin="5"/>
-            <TextBox x:Name="rolee" Margin="5"/>
-            <Button Content="Сохранить" Width="100" Height="40" Margin="5" Click="Button_Click"/>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Имя:" FontSize="20" Margin="5"/>
+                <TextBox x:Name="name" Height="25" Margin="5"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Логин:" FontSize="20" Margin="5"/>
+                <TextBox x:Name="login" Height="25" Margin="5"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Номер телефона:" FontSize="20" Margin="5"/>
+                <TextBox x:Name="phone" Height="25" Margin="5"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" x:Name="ToAdmin">
+                <TextBlock Text="Роль:" FontSize="20" Margin="5"/>
+                <ComboBox x:Name="role" Width="100" Height="40" Margin="5" SelectionChanged="role_SelectionChanged"/>
+            </StackPanel>
+            <Button Content="Сохранить" Margin="5" Click="Button_Click"/>
         </StackPanel>
     </Grid>
 </Page>

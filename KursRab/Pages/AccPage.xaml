@@ -10,14 +10,24 @@
 
     <Grid>
         <StackPanel>
+            <TextBlock x:Name="fio" FontSize="30"/>
+            <Button x:Name="Exit" Content="Выйти" HorizontalAlignment="Left" Margin="5" Width="90" Height="40" Click="Exit_Click"/>
             <TabControl x:Name="Acc" Grid.Row="1" Width="750" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5">
                 <TabItem Name="info" Header="Инфо" FontSize="15" Height="40" Width="100">
                     <StackPanel>
-                        <TextBlock Text="Имя:" FontSize="20" Margin="5"/>
-                        <TextBox x:Name="name" Height="25" Margin="5" IsReadOnly="True"/>
-                        <TextBlock Text="Логин:" FontSize="20" Margin="5"/>
-                        <TextBox x:Name="login" Height="25" Margin="5" IsReadOnly="True"/>
-                        <Button x:Name="Exit" Content="Выйти" Width="90" Height="40" Click="Exit_Click"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Имя:" FontSize="20" Margin="5"/>
+                            <TextBox x:Name="name" Height="25" Margin="5" IsReadOnly="True"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Логин:" FontSize="20" Margin="5"/>
+                            <TextBox x:Name="login" Height="25" Margin="5" IsReadOnly="True"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Номер телефона:" FontSize="20" Margin="5"/>
+                            <TextBox x:Name="phone" Height="25" Margin="5" IsReadOnly="True"/>
+                        </StackPanel>
+                        <Button x:Name="Change" Content="Изменить" Width="90" Height="40" Click="Change_Click"/>
                     </StackPanel>
                 </TabItem>
                 <TabItem Name="rew" Header="Отзывы" FontSize="15" Height="40" Width="100">
