@@ -31,12 +31,12 @@
                     </StackPanel>
                 </TabItem>
                 <TabItem Name="rew" Header="Отзывы" FontSize="15" Height="40" Width="100">
-                    <ListBox x:Name="Rewie" Width="750" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="4" d:ItemsSource="{d:SampleData ItemCount=5}">
+                    <ListBox x:Name="Rewie" Width="750" Height="440" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="4" d:ItemsSource="{d:SampleData ItemCount=5}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Width="800">
                                     <TextBlock Text="{Binding User.Name}" Margin="5"/>
-                                    <TextBlock Text="{Binding Rating}" Margin="5"/>
+                                    <TextBlock Text="{Binding Service.Name}" Margin="5"/>
                                     <TextBlock Text="{Binding Text}" Margin="5" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </DataTemplate>
@@ -49,13 +49,33 @@
                     </ListBox>
                 </TabItem>
                 <TabItem Name="al" Header="Заявки" FontSize="15" Height="40" Width="100">
-                    <ListBox x:Name="Aplic" Width="750" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="4" d:ItemsSource="{d:SampleData ItemCount=5}">
+                    <ListBox x:Name="Aplic" Width="750" Height="440" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="4" d:ItemsSource="{d:SampleData ItemCount=5}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Width="800">
                                     <TextBlock Text="{Binding Service.Name}" Margin="5"/>
                                     <TextBlock Text="{Binding User.Name}" Margin="5"/>
                                     <TextBlock Text="{Binding PepQuantity}" Margin="5"/>
+                                    <TextBlock Text="{Binding Status.Name}" Margin="5"/>
+                                    <Button x:Name="SaveRew" Content="Оставить отзыв" Width="110" HorizontalAlignment="Left" Margin="5" Click="SaveRew_Click"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                    </ListBox>
+                </TabItem>
+                <TabItem Name="Beloved" Header="Избранное" FontSize="15" Height="40" Width="100">
+                    <ListBox x:Name="Favorit" Width="750" Height="440" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" Grid.Row="4" d:ItemsSource="{d:SampleData ItemCount=5}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Width="800">
+                                    <TextBlock Text="{Binding Service.Name}" Margin="5"/>
+                                    <Button x:Name="More" Content="Подробнее" Margin="3" HorizontalAlignment="Left" Click="More_Click"/>
+                                    <Button x:Name="Delove" Content="Удалить" Margin="3" HorizontalAlignment="Left" Click="Delove_Click"/>
                                 </StackPanel>
                             </DataTemplate>
                         </ListBox.ItemTemplate>

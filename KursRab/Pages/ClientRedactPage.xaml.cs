@@ -65,7 +65,11 @@ namespace KursRab.Pages
         {
             var user = Core.Context.User.AsNoTracking().FirstOrDefault(u => u.Login == login.Text);
             var phon = Core.Context.User.AsNoTracking().FirstOrDefault(u => u.Phone == phone.Text);
-            if (name.Text != userss.Name || name.Text != us.Name)
+            if (string.IsNullOrWhiteSpace(name.Text) || string.IsNullOrWhiteSpace(login.Text) || string.IsNullOrWhiteSpace(phone.Text))
+            {
+                MessageBox.Show("Все поля обязательно должны быть заполнены!");
+            }
+            else if (name.Text != userss.Name || name.Text != us.Name)
             {
                 userss.Name = name.Text;
                 us.Name = name.Text;
