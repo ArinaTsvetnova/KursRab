@@ -50,12 +50,36 @@ namespace KursRab.Pages
         }
         private void Load()
         {
-            Rewie.ItemsSource = null;
             Aplic.ItemsSource = null;
-            Rewie.ItemsSource = Core.Context.Review.Where(r => r.IDUser == AppSession.CurrentUser.ID && r.Status == true).ToList();
-            Aplic.ItemsSource = Core.Context.Application.Where(r => r.IDMaster == AppSession.CurrentUser.ID).ToList();
+            work.ItemsSource = null;
+            Aplic.ItemsSource = Core.Context.Application.Where(r => r.IDMaster == AppSession.CurrentUser.ID).OrderBy(r => r.Data).ToList();
+            work.ItemsSource = Core.Context.WorkDay.Where(w => w.IDUser == AppSession.CurrentUser.ID && w.Data >= DateTime.Now).OrderBy(r => r.Data).ToList();
             AppSession.CurrentUser = null;
             AppSession.CurrentUser = Core.Context.User.FirstOrDefault(u => u.ID == idd);
+        }
+
+        private void Delete_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBoxResult result = MessageBox.Show("Вы уверены, что хотите удалить занятие из расписания?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                Button btn = sender as Button;
+                WorkDay selectWD = btn.DataContext as WorkDay;
+                var wd = Core.Context.WorkDay.Find(selectWD.ID);
+                if (wd != null)
+                {
+                    Core.Context.WorkDay.Remove(wd);
+                }
+                Core.Context.SaveChanges();
+                Load();
+                MessageBox.Show("Услуга удалёна из избранного!");
+            }
+        }
+
+        private void New_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new NewWorkDayPage());
         }
     }
 }

@@ -113,6 +113,9 @@
     <Compile Include="Pages\MasterRedactPage.xaml.cs">
       <DependentUpon>MasterRedactPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\NewWorkDayPage.xaml.cs">
+      <DependentUpon>NewWorkDayPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\RegPage.xaml.cs">
       <DependentUpon>RegPage.xaml</DependentUpon>
     </Compile>
@@ -197,6 +200,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Pages\MasterRedactPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\NewWorkDayPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
