@@ -57,6 +57,24 @@ namespace KursRab
                 Aft.Visibility = Visibility.Visible;
                 Main.Visibility = Visibility.Visible;
             }
+            else if (e.Content is Pages.AccPage)
+            {
+                Aft.Visibility = Visibility.Collapsed;
+                Acc.Visibility = Visibility.Collapsed;
+                Main.Visibility = Visibility.Visible;
+            }
+            else if (e.Content is Pages.AdminPage)
+            {
+                Aft.Visibility = Visibility.Collapsed;
+                Acc.Visibility = Visibility.Collapsed;
+                Main.Visibility = Visibility.Visible;
+            }
+            else if (e.Content is Pages.MasterPage)
+            {
+                Aft.Visibility = Visibility.Collapsed;
+                Acc.Visibility = Visibility.Collapsed;
+                Main.Visibility = Visibility.Visible;
+            }
             else
             {
                 Main.Visibility = Visibility.Visible;

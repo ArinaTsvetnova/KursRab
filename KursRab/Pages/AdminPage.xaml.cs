@@ -334,56 +334,57 @@ namespace KursRab.Pages
         {
             // 1. Определяем границы текущего месяца
             DateTime now = DateTime.Now;
-            DateTime startDate = new DateTime(now.Year, now.Month, 1); // 1-е число текущего месяца
-            DateTime endDate = startDate.AddMonths(1).AddDays(-1);     // Последний день текущего месяца
+            DateTime startDate = new DateTime(now.Year, now.Month, 1);
+            DateTime endDate = startDate.AddMonths(1).AddDays(-1);
 
-            // 2. Получаем клиентов (роль 3)
-            var allUsers = Core.Context.User.Where(u => u.IDRole == 3).ToList();
+            // 2. Получаем все активные услуги
+            var allServices = Core.Context.Service.ToList();
 
-            // 3. Получаем заявки со статусом 4 (Выполнено), которые попадают в диапазон дат текущего месяца
+            // 3. Получаем заявки со статусом 4 (Выполнено) за текущий месяц
             var allApplications = Core.Context.Application
                 .Where(a => a.IDStatus == 4 &&
                             a.Data >= startDate &&
                             a.Data <= endDate)
                 .ToList();
 
-            var allServices = Core.Context.Service.ToList();
-
             var application = new Microsoft.Office.Interop.Word.Application();
             Microsoft.Office.Interop.Word.Document document = application.Documents.Add();
 
-            // Добавим заголовок всего отчета с указанием периода
+            // Заголовок отчета
             Microsoft.Office.Interop.Word.Paragraph titleParagraph = document.Paragraphs.Add();
-            titleParagraph.Range.Text = $"Отчет о прибыли за {startDate:MMMM yyyy}";
+            titleParagraph.Range.Text = $"Отчет по популярности услуг за {startDate:MMMM yyyy}";
             titleParagraph.set_Style("Заголовок 1");
             titleParagraph.Range.ParagraphFormat.Alignment = Microsoft.Office.Interop.Word.WdParagraphAlignment.wdAlignParagraphCenter;
             titleParagraph.Range.InsertParagraphAfter();
             document.Paragraphs.Add();
 
-            foreach (var user in allUsers)
+            decimal globalTotalSum = 0;
+
+            foreach (var service in allServices)
             {
-                // Фильтруем заявки конкретного пользователя
-                var userApplications = allApplications
-                    .Where(a => a.IDUser == user.ID)
+                // Ищем все заявки, где была заказана именно эта услуга
+                var serviceApplications = allApplications
+                    .Where(a => a.IDService == service.ID)
                     .ToList();
 
-                // Если у клиента нет выполненных заявок в этом месяце, пропускаем
-                if (userApplications.Count == 0) continue;
+                // Если услугу никто не заказывал в этом месяце, пропускаем её
+                if (serviceApplications.Count == 0) continue;
 
-                // --- Заголовок с именем клиента ---
-                Microsoft.Office.Interop.Word.Paragraph userParagraph = document.Paragraphs.Add();
-                Microsoft.Office.Interop.Word.Range userRange = userParagraph.Range;
-                userRange.Text = user.Name;
-                userParagraph.set_Style("Заголовок 2"); // Можно использовать стиль поменьше
-                userRange.ParagraphFormat.Alignment = Microsoft.Office.Interop.Word.WdParagraphAlignment.wdAlignParagraphLeft;
-                userRange.InsertParagraphAfter();
+                // --- Заголовок с названием услуги ---
+                Microsoft.Office.Interop.Word.Paragraph serviceParagraph = document.Paragraphs.Add();
+                Microsoft.Office.Interop.Word.Range serviceRange = serviceParagraph.Range;
+                serviceRange.Text = $"{service.Name} (Цена: {service.Price} руб.)";
+                serviceParagraph.set_Style("Заголовок 2");
+                serviceRange.ParagraphFormat.Alignment = Microsoft.Office.Interop.Word.WdParagraphAlignment.wdAlignParagraphLeft;
+                serviceRange.InsertParagraphAfter();
                 document.Paragraphs.Add();
 
                 // --- Создание таблицы ---
                 Microsoft.Office.Interop.Word.Paragraph tableParagraph = document.Paragraphs.Add();
                 Microsoft.Office.Interop.Word.Range tableRange = tableParagraph.Range;
 
-                Microsoft.Office.Interop.Word.Table servicesTable = document.Tables.Add(tableRange, userApplications.Count + 1, 3); // 3 столбца: Услуга, Дата, Сумма
+                // Столбцы: Дата, Клиент, Сумма
+                Microsoft.Office.Interop.Word.Table servicesTable = document.Tables.Add(tableRange, serviceApplications.Count + 1, 3);
                 servicesTable.Borders.InsideLineStyle = servicesTable.Borders.OutsideLineStyle = Microsoft.Office.Interop.Word.WdLineStyle.wdLineStyleSingle;
                 servicesTable.Range.Cells.VerticalAlignment = Microsoft.Office.Interop.Word.WdCellVerticalAlignment.wdCellAlignVerticalCenter;
 
@@ -391,9 +392,9 @@ namespace KursRab.Pages
 
                 // Шапка таблицы
                 cellRange = servicesTable.Cell(1, 1).Range;
-                cellRange.Text = "Услуга";
-                cellRange = servicesTable.Cell(1, 2).Range;
                 cellRange.Text = "Дата оказания";
+                cellRange = servicesTable.Cell(1, 2).Range;
+                cellRange.Text = "Клиент";
                 cellRange = servicesTable.Cell(1, 3).Range;
                 cellRange.Text = "Сумма";
 
@@ -402,32 +403,33 @@ namespace KursRab.Pages
                 servicesTable.Rows[1].Range.Bold = 1;
                 servicesTable.Rows[1].Range.ParagraphFormat.Alignment = Microsoft.Office.Interop.Word.WdParagraphAlignment.wdAlignParagraphCenter;
 
-                decimal totalSum = 0;
+                decimal serviceTotalSum = 0;
 
                 // Заполнение строк таблицы
-                for (int i = 0; i < userApplications.Count; i++)
+                for (int i = 0; i < serviceApplications.Count; i++)
                 {
-                    var currentApplication = userApplications[i];
-                    var service = allServices.FirstOrDefault(s => s.ID == currentApplication.IDService);
+                    var currentApplication = serviceApplications[i];
 
-                    string serviceName = service != null ? service.Name : "Услуга удалена";
-                    decimal price = service != null ? service.Price : 0;
-                    // Если дата есть, форматируем её, иначе пишем "Нет даты"
+                    // Получаем имя клиента
+                    var client = Core.Context.User.FirstOrDefault(u => u.ID == currentApplication.IDUser);
+                    string clientName = client != null ? client.Name : "Неизвестно";
+
+                    decimal price = service.Price; // Цена берется из самой услуги
                     string dateStr = currentApplication.Data.HasValue
                         ? currentApplication.Data.Value.ToString("dd.MM.yyyy")
                         : "Дата не указана";
 
-                    totalSum += price;
+                    serviceTotalSum += price;
 
-                    // Ячейка 1: Услуга
+                    // Ячейка 1: Дата
                     cellRange = servicesTable.Cell(i + 2, 1).Range;
-                    cellRange.Text = serviceName;
+                    cellRange.Text = dateStr;
                     cellRange.Font.Name = "Times New Roman";
                     cellRange.Font.Size = 11;
 
-                    // Ячейка 2: Дата
+                    // Ячейка 2: Клиент
                     cellRange = servicesTable.Cell(i + 2, 2).Range;
-                    cellRange.Text = dateStr;
+                    cellRange.Text = clientName;
                     cellRange.Font.Name = "Times New Roman";
                     cellRange.Font.Size = 11;
 
@@ -440,22 +442,35 @@ namespace KursRab.Pages
 
                 document.Paragraphs.Add();
 
-                // --- Итого по клиенту ---
+                // --- Итого по услуге ---
                 Microsoft.Office.Interop.Word.Paragraph totalParagraph = document.Paragraphs.Add();
                 Microsoft.Office.Interop.Word.Range totalRange = totalParagraph.Range;
-                totalRange.Text = $"Итого от клиента за месяц: {totalSum.ToString("N2")} руб.";
+                totalRange.Text = $"Всего продано: {serviceApplications.Count} раз. Выручка: {serviceTotalSum.ToString("N2")} руб.";
                 totalRange.Font.Bold = 1;
                 totalRange.Font.Color = Microsoft.Office.Interop.Word.WdColor.wdColorDarkBlue;
                 totalRange.InsertParagraphAfter();
 
+                globalTotalSum += serviceTotalSum;
+
                 document.Paragraphs.Add();
 
-                // Разрыв страницы после каждого клиента, кроме последнего
-                if (user != allUsers.Last())
-                {
-                    object breakPage = Microsoft.Office.Interop.Word.WdBreakType.wdPageBreak;
-                    document.Paragraphs.Last.Range.InsertBreak(ref breakPage);
-                }
+                // Разрыв страницы после каждой услуги, кроме последней
+                // Для простоты используем LastOrDefault из списка услуг, у которых есть заявки
+                // Но так как мы используем continue, лучше проверить, есть ли еще услуги с заявками
+
+                // Простой вариант разрыва:
+                object breakPage = Microsoft.Office.Interop.Word.WdBreakType.wdPageBreak;
+                document.Paragraphs.Last.Range.InsertBreak(ref breakPage);
+            }
+
+            // Общий итог в конце документа (опционально)
+            if (globalTotalSum > 0)
+            {
+                Microsoft.Office.Interop.Word.Paragraph grandTotalParagraph = document.Paragraphs.Add();
+                grandTotalParagraph.Range.Text = $"ОБЩАЯ ВЫРУЧКА СТУДИИ ЗА МЕСЯЦ: {globalTotalSum.ToString("N2")} руб.";
+                grandTotalParagraph.set_Style("Заголовок 1");
+                grandTotalParagraph.Range.ParagraphFormat.Alignment = Microsoft.Office.Interop.Word.WdParagraphAlignment.wdAlignParagraphCenter;
+                grandTotalParagraph.Range.Font.Color = Microsoft.Office.Interop.Word.WdColor.wdColorRed;
             }
 
             application.Visible = true;
