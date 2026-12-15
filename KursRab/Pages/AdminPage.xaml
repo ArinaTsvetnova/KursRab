@@ -99,6 +99,7 @@
                                     <TextBlock Text="{Binding Service.Name}" Margin="5"/>
                                     <TextBlock Text="{Binding User.Name}" Margin="5"/>
                                     <TextBlock Text="{Binding Status.Name}" Margin="5"/>
+                                    <TextBlock Text="{Binding Data}" Margin="5"/>
                                     <Button x:Name ="StatChange" Content="Редактировать" Width="120" Height="40" Margin="5" HorizontalAlignment="Left" Click="StatChange_Click"/>
                                 </StackPanel>
                             </DataTemplate>

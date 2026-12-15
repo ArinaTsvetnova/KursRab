@@ -15,7 +15,7 @@
             <TextBox x:Name="name" FontSize="11" Height="40" Width="300" Margin="3" ToolTip="Поле ввода имени пользователя"/>
             <TextBlock Text="Введите номер телефона" FontSize="20" HorizontalAlignment="Center" Margin="5"/>
             <TextBox x:Name="phone" FontSize="11" Height="40" Width="300" Margin="3" ToolTip="Поле ввода имени пользователя"/>
-            <TextBlock Text="Введите парол" FontSize="20" HorizontalAlignment="Center" Margin="3"/>
+            <TextBlock Text="Введите пароль" FontSize="20" HorizontalAlignment="Center" Margin="3"/>
             <PasswordBox x:Name="password" FontSize="11" Height="40" Width="300" Margin="3" ToolTip="Поле ввода пароля пользователя"/>
             <TextBlock Text="Повторите пароль" FontSize="20" HorizontalAlignment="Center" Margin="3"/>
             <PasswordBox x:Name="password2" FontSize="11" Height="40" Width="300" Margin="3" ToolTip="Поле ввода пароля пользователя"/>

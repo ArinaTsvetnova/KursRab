@@ -105,7 +105,7 @@ namespace KursRab.Pages
             }
             else
             {
-                MessageBox.Show("Изменения сохранениы!");
+                MessageBox.Show("Изменения сохранены!");
                 if (AppSession.CurrentUser.IDRole == 2)
                 {
                     NavigationService.Navigate(new MasterPage());
